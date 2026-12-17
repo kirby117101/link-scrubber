@@ -1,0 +1,12 @@
+# Weekly checks for security fixes in the pinned Python packages and the GitHub Actions used by CI.
+# Dependabot opens a pull request; nothing changes until a maintainer reviews and merges it.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

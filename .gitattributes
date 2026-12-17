@@ -1,0 +1,16 @@
+* text=auto
+/LICENSE -text
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.service text eol=lf
+*.tsv text eol=lf
+*.json text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+
+rules/*.json -text
+rules/*.txt -text
+requirements.txt text eol=lf
+requirements.in text eol=lf

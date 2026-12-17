@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.sqlite*
+*.db
+*.db-*
+*.log
+.env
+.env.*
+*.token
+discord-token
+.desktop-runner.lock
+secrets/
+state/
+dist/
+evidence/

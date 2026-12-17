@@ -1,0 +1,20 @@
+UTM campaign	https://example.com/01?utm_source=news&utm_medium=email&utm_campaign=fall	https://example.com/01
+Google Ads click	https://example.com/02?item=42&gclid=demo	https://example.com/02?item=42
+Google Ads display click	https://example.com/03?dclid=demo&lang=en	https://example.com/03?lang=en
+Meta click	https://example.com/04?fbclid=demo#details	https://example.com/04#details
+Microsoft click	https://example.com/05?msclkid=demo&sort=price	https://example.com/05?sort=price
+TikTok click	https://example.com/06?ttclid=demo&color=red&page=2	https://example.com/06?color=red&page=2
+Mixed ad systems	https://example.com/07?fbclid=demo&id=19&gclid=demo&ttclid=demo	https://example.com/07?id=19
+Mixed-case keys	https://example.com/08?UtM_sOuRcE=demo&lang=es	https://example.com/08?lang=es
+Encoded tracker key	https://example.com/09?q=blue%20moon&%75tm_source=demo	https://example.com/09?q=blue%20moon
+Duplicate tracker and real keys	https://example.com/10?id=red&utm_id=a&id=blue&utm_id=b	https://example.com/10?id=red&id=blue
+Empty values	https://example.com/11?utm_content=&q=&utm_term=demo	https://example.com/11?q=
+NYT gift access	https://www.nytimes.com/12?unlocked_article_code=DEMO.1%2B2&smid=nytcore-ios-share	https://www.nytimes.com/12?unlocked_article_code=DEMO.1%2B2
+Google cross-domain linker	https://example.com/13?_gl=demo&q=books	https://example.com/13?q=books
+Google newer ad IDs	https://example.com/14?wbraid=demo&gbraid=demo&item=2	https://example.com/14?item=2
+Mailchimp recipient and campaign	https://example.com/15?mc_cid=demo&mc_eid=demo&lang=en	https://example.com/15?lang=en
+Unknown fields on a site the lists do not cover	https://example.com/16?v=demo&t=42&ref=chapter&cid=customer	https://example.com/16?v=demo
+Potentially signed link	https://example.com/17?sig=fake&utm_source=demo	https://example.com/17?sig=fake&utm_source=demo
+Potential authentication link	https://example.com/18?token=fake&fbclid=demo	https://example.com/18?token=fake&fbclid=demo
+Embedded destination not followed	https://example.com/19?url=https%3A%2F%2Fexample.org%2Fp%3Futm_source%3Ddemo	https://example.com/19?url=https%3A%2F%2Fexample.org%2Fp%3Futm_source%3Ddemo
+Script page keeps its own fields	https://example.com/20/viewtopic.php?t=42&smid=x&utm_source=demo	https://example.com/20/viewtopic.php?t=42&smid=x

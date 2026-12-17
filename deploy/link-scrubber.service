@@ -1,0 +1,26 @@
+[Unit]
+Description=Link-scrubber Discord pilot
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/link-scrubber
+StateDirectory=link-scrubber
+StateDirectoryMode=0700
+LoadCredential=discord-token:/etc/link-scrubber/discord-token
+# Replace both example numeric IDs and both public HTTPS URLs before use.
+ExecStart=/opt/link-scrubber/.venv/bin/python -B /opt/link-scrubber/run_service.py --guild 123 --channel 456 --settings /var/lib/link-scrubber/guild-settings.sqlite3 --source-url https://example.org/source --privacy-url https://example.org/privacy
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

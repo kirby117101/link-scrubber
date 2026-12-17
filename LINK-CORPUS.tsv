@@ -1,0 +1,242 @@
+# Real-world link corpus: share and marketing links shaped like the ones people paste, with made-up values.
+# Columns: site, link as pasted, what the bot must offer ("same" = unchanged). Message rows hold message text (\n = new line) and every link the bot must find, cleaned, separated by spaces.
+eBay	https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AsXXTx%2F7IVrOONXvRYbXp2VmUmo4pkq5lV1BTOcrQKzB0q%2Fr7pBZOjCW8KKLh5g5nytcdKlYaGgLTmIvGmxL9fsWIzS7365i5Tk7LFrO33YVgSmqykXOcXXjwKwG3DitUWNJLmrH9ODWQJuvdre7qhO2kponDgmSBeQyy4nfrovOy3bGSxq%2FY%3D%3D%7Ctkp%3ABk9SR6-Eg1oQn	https://www.ebay.com/itm/187623841750
+eBay	https://www.ebay.com/itm/187623841750?_skw=starter+bushings&amp;itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&amp;hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&amp;itmprp=enc%3APPCyIHG8XUzr0YdJhohgikJWGqvkVLTGnOaJBKhDa3JXdcRhFFqxU6KqZmQWHxvcN75W9yOQ4Tkoj7hsWm2Df%2FN5Ux2G6SZK1RXx4GJ5Bae0IiNV16Jax%2FtXhz9MNpzpDOZd7gy33qECQD4rfSSkyWcGvMTxqkTdgg2owWQYMM08FX3wqFs8%3D%3D%7Ctkp%3ABk9SRaRGPPMCN	https://www.ebay.com/itm/187623841750
+eBay	https://www.ebay.com/itm/460184538418?epid=4617604197&hash=itemae4b4d560e:g:PlXXwZ8T3e1d3lle&amdata=enc%3AUr6HUzNhHPmDxoHsZsan6WjKLXsVYnGSrJmSfSnZgQDd67ZYPclxJ4cxf1CsGOrz0sHqZsTssRmTlEzIQaROt2VdN8I8i8vgR6btc4HrpNlinLbDtI4MTQhvyatTrysXt83%2FvXfKHuqGnWbiLOY8ltNZ5wFwgVUz8oxhtG5HgQcLQcRliNxJQlgv9mSMI2EIweZfMZ%2Fl5OF3ijedvkxC8aDln6YT%3D%3D%7Ctkp%3ABk9SRYPrNNSAy	https://www.ebay.com/itm/460184538418
+eBay	https://www.ebay.com/itm/200987704945?mkcid=16&mkevt=1&mkrid=711-127632-2357-0&ssspo=MCuQ08PoMPxq4Yxk5S&sssrc=2047675&ssuid=6b9yXzTGN5&var=&widget_ver=artemis&media=COPY	https://www.ebay.com/itm/200987704945
+eBay	https://www.ebay.co.uk/itm/Vintage-Brass-Desk-Lamp-Green-Shade/180684335725?_trkparms=ispr%3D1&hash=item932bab93e9:g:18csDn5rf5o15uLM&enc=7jKEodf5DWsY5PWapW7bqlomNXLwqg7OoZZZl-sRneY68dzIYwgW_0yyo45SYYtdNrnSt3WARqEzGoyNbiJBVaoLpw&checksum=301763529824374427530692&enc_ver=1	https://www.ebay.co.uk/itm/180684335725
+eBay	https://m.ebay.com/itm/986652563440?_mwBanner=1&_trksid=p2349624.m46890.l49286&_ul=US	https://m.ebay.com/itm/986652563440
+eBay	https://www.ebay.de/itm/535625434424?var=726622081256&itmmeta=PMTMOZFSE0X1BXN6GVKDE1MIX3&hash=item6b3afd4b80:g:orE2_FWmVkVlVttf&itmprp=enc%3AXXVsO0ZYTbc5aXmijNC7bibLG22lp2iMuUyTcYsZgK0qgKVlb9v2uaikRwPEX%2FJnVcfQiLePY7ltNHYbb19qGv4D0zj%2Ff1Xx29dNcGPnot4EhKM%2Fx77bXr6oP9dWEwUEVML7d1Up2o3GF7aSurUfzn%3D%3D%7Ctkp%3ABk9SRE0odhEMF	https://www.ebay.de/itm/535625434424?var=726622081256
+eBay	https://www.ebay.com/sch/i.html?_from=R40&_trksid=p4432023.m570.l1313&_nkw=starter+bushings&_sacat=0	https://www.ebay.com/sch/i.html?_nkw=starter+bushings&_sacat=0
+eBay	https://ebay.us/m/C0LxYi	same
+Amazon	https://www.amazon.com/Anker-Charger-Foldable-Compact-Charging/dp/B0C3PZ5Q2M/ref=sr_1_3?crid=3QXJ8TMX2_J9&dib=eyJ2IjoiMSJ9.MSPp7ZepRtenDk5pR9DFgJyI8viWGOZ-NUDbLAqwoZIQjTC64OVDm4-baqkKqY8qV9ZoX63cZ9h1gNoqD33vAe5XNI4EZnYuxzxeS7wC0L-GIPNZDaOK0fsJ59Ox6RTheSdNV8kWb_EpvIit_N1-D7pssnsdfTTvFvhqnWa-5O5fjdbHzXYcZZv-X9s1mvdulXsdi-An5TwhcA6ed83Ydfk36sjx6BKAZbpl5CBGqXWfzgoS.uBcaQHiy-NyI-qpVG-JerWcNeaAkFltCtwSkOH92GXl&dib_tag=se&keywords=anker+charger&qid=1733700000&sprefix=anker%2Caps%2C120&sr=8-3&th=1	https://www.amazon.com/Anker-Charger-Foldable-Compact-Charging/dp/B0C3PZ5Q2M/
+Amazon	https://www.amazon.com/dp/B0C3PZ5Q2M?ref=cm_sw_r_cso_cp_apan_dp_OZ41Y6OM4HKYRLGZMJWB&ref_=cm_sw_r_cso_cp_apan_dp_Y5YY8USOPDQ33WXZHXZV&social_share=cm_sw_r_cso_cp_apan_dp_NUIN6-SDGBS2R8N2HFY8&starsLeft=1&skipTwisterOG=1	https://www.amazon.com/dp/B0C3PZ5Q2M
+Amazon	https://www.amazon.co.uk/gp/product/B08N5WRWNW/ref=ppx_yo_dt_b_asin_title_o00_s00?ie=UTF8&psc=1	https://www.amazon.co.uk/gp/product/B08N5WRWNW/
+Amazon	https://www.amazon.de/-/en/dp/B0ABCDEFGH?pd_rd_w=Q9qJy&content-id=amzn1.sym.22eedc3b-e11d-ce2e&pf_rd_p=3310f615&pf_rd_r=6RTXYBIJOGYSFH2NKSO2&pd_rd_wg=pM_qz&pd_rd_r=de168636	https://www.amazon.de/-/en/dp/B0ABCDEFGH
+Amazon	https://www.amazon.com/gp/aw/d/B0ABCDEFGH/?_encoding=UTF8&pd_rd_plhdr=t&aaxitk=963c0d1e9a764f6605cf66309aed031c&hsa_cr_id=0&qid=1733700000&sr=1-1-9e67e56a-6f64-441f-a281-df67fc737124&ref_=sbx_be_s_sparkle_lsi4d_asin_0_img	https://www.amazon.com/gp/aw/d/B0ABCDEFGH/
+Amazon	https://smile.amazon.com/dp/B0ABCDEFGH?ref_=smi_se_dp_sl	https://smile.amazon.com/dp/B0ABCDEFGH
+Amazon	https://www.amazon.com/Some-Book-Title-Author/dp/0593135202/ref=as_li_ss_tl?crid=1AB&keywords=book&qid=1&sr=8-1&linkCode=sl1&tag=reviewsite-20&linkId=1aac3be662acd8eec432dcc7a203a920&language=en_US	https://www.amazon.com/Some-Book-Title-Author/dp/0593135202/
+Amazon	https://www.amazon.co.jp/dp/B0ABCDEFGH/ref=cm_sw_r_tw_dp_ABCDEF?_encoding=UTF8&psc=1	https://www.amazon.co.jp/dp/B0ABCDEFGH/
+Amazon	https://www.amazon.com/stores/Anker/page/AFADE58B-4B12?ref_=ast_bln&store_ref=bl_ast_dp_brandLogo_sto	https://www.amazon.com/stores/Anker/page/AFADE58B-4B12
+Amazon	https://www.amazon.com/s?k=usb+c+hub&crid=K87SMAGYAPZ7F&sprefix=usb+c+h%2Caps%2C150&ref=nb_sb_ss_ts-doa-p_1_7	https://www.amazon.com/s?k=usb+c+hub
+Amazon	https://www.amazon.com/hz/wishlist/ls/3ABCDEF1GHIJK?ref_=wl_share	https://www.amazon.com/hz/wishlist/ls/3ABCDEF1GHIJK
+Amazon	https://a.co/d/7o9TBoS	same
+Amazon	https://amzn.to/M5jSO1Y	same
+Walmart	https://www.walmart.com/ip/Onn-USB-C-to-USB-C-Cable-6ft/123456789?classType=REGULAR&athbdg=L1200&from=/search&sid=d60dc5a6-fada-018e-4217-507979848e5e&adsRedirect=true&athcpid=18f47e2e&athpgid=AthenaItempage&athznid=si	https://www.walmart.com/ip/Onn-USB-C-to-USB-C-Cable-6ft/123456789
+Walmart	https://www.walmart.com/ip/123456789?wmlspartner=wlpa&selectedSellerId=0&wl13=1234&gclsrc=aw.ds&gad_source=1&gclid=ES8wuvpkcdOrX_l5PUMNpSa-W9oNx1yzd9Yds5elbK2WlxqBCdsjaXkn2O7oe_AtbR1FSM78irFpboHkMQtcuVdjxN	https://www.walmart.com/ip/123456789
+Target	https://www.target.com/p/apple-airpods-pro-2nd-generation/-/A-85978612?TCID=SCS&afid=Pinterest&cpng=WFlBKuuUvCdt&clkid=7c30847fN0e4fe8e0&lnk=snav_rd_airpods&ref=tgt_soc_0000025555&preselect=85978612	https://www.target.com/p/apple-airpods-pro-2nd-generation/-/A-85978612
+Best Buy	https://www.bestbuy.com/site/apple-airpods-pro-2/6447382.p?skuId=6447382&utm_source=feed&extStoreId=1062&ref=212&loc=Shopping&gclid=sR3N46PfMiNFFoZV5xvV5y3lo_REuTtzouQBvSKVKhtFeyqeqcA_M-N8QiSCEg2RzIuBWN1sM3pchzjbVwJAGuHV1E&gclsrc=aw.ds&irclickid=8R2oJATyiCSvwLaudzJsif&irgwc=1	https://www.bestbuy.com/site/apple-airpods-pro-2/6447382.p?skuId=6447382
+Home Depot	https://www.homedepot.com/p/DEWALT-20V-Drill/312345678?MERCH=REC-_-pipsem-_-312345678-_-312345678-_-N&source=shoppingads&locale=en-US&srsltid=NJI7aZ8jfsi_YmyZ6fJeU_NDJiHzXChhr-sqobuYHhwo7lYJADLLfTSm2yKDCt1tpOng8p07sXE9o5cE	https://www.homedepot.com/p/DEWALT-20V-Drill/312345678
+Newegg	https://www.newegg.com/p/N82E16834156422?Item=N82E16834156422&cm_sp=Homepage_SS-_-P1_34-156-422-_-12082024	https://www.newegg.com/p/N82E16834156422?Item=N82E16834156422
+Temu	https://www.temu.com/goods.html?_bg_fs=1&goods_id=838887123161366&_x_ads_channel=google&_x_ads_sub_channel=shopping&_x_login_type=Google&_x_vst_scene=adg&_x_sessn_id=NdDy4MegSY&refer_page_name=home&refer_page_id=10005_6342081690587_Nn39TSDM76&refer_page_sn=10005&share_token=9UYC0c7_g2QONOgImnL3XKgoF1iLFPddd5yc5GJX4IyyiUEFrbwg3H9h7SyC&_oak_mp_inf=vSVo_stnLWjIReSXrQ-bLezcM8UUlFXSbTxDm6etixDtGhzvBxru_PoXL_UbxVE-qmftZN1m50EtxUxt0SM86Q2VTOzlFYy4hvIzO9BbIgaHiH08vvUsqNsfiFozZZANCKqXgec2FX4Z	https://www.temu.com/goods.html?goods_id=838887123161366
+Temu	https://www.temu.com/ul/kuiper/un9.html?subj=goods-un&_bg_fs=1&_p_jump_id=894&_x_vst_scene=adg&goods_id=838887123161366&sku_id=60199096088564&adg_ctx=WdM_vfQnTuWS6v6gEEz0wztIVjXmlMdmhS7pKuZRI_sykjz_WImprHkjc9lqODY7rFhR8aLXK4mxj1XziaE9xH9ZAi1hmXNLkfK2XXhpPZ2uuj8yVcvYqv4T68Y833LUT3mMAcvK6c4Fm0ML3O42cH-kBBpO5uBK&_x_ads_sub_channel=shopping&_p_rfs=1&_x_ns_prz_type=-1&_x_ns_sku_id=92657240872610&mrk_rec=1&_x_ads_channel=google&_x_gmc_account=320438250&_x_login_type=Google&_x_ads_account=6707987287&_x_ads_set=29837865123&_x_ads_id=367230881787&_x_ads_creative_id=548077460598&_x_ns_source=g&_x_ns_gclid=fq46k8JjSw88yIqsrmBV-cxJElNgiFg7BaSvEFXRsKzKTSt5qnsUKaaIdqv3qTigMBGfnpFANEJRUm1IGg7GoA4Hjc&_x_ns_placement=&_x_ns_match_type=&_x_ns_ad_position=&_x_ns_product_id=38729150464892&_x_ns_target=&_x_ns_devicemodel=&_x_ns_wbraid=VqQV-8SMkH71_X4VL_weca3vUp3thEl1MSFWYrqYWcYxX17_Rx1P3q7oGmp5&_x_ns_gbraid=0AAAAAoMkKWBE_JNpCK4qyEoyl1&_x_ns_targetid=pla-623134430272&gad_source=1&gclid=pMpZbx6sjUinWAiJb11DhtCyA8khWonn-172bn0GQ3VdjzJCKuruE1HfIvYnPuH2V19Gvc2SALAYUbF4QgRWAsFFUF	https://www.temu.com/ul/kuiper/un9.html?subj=goods-un&goods_id=838887123161366
+Shein	https://us.shein.com/Women-Knit-Sweater-p-32586913.html?src_identifier=on%3DIMAGE_COMPONENT%60cn%3Dcat%60hz%3D205367&src_module=Women&src_tab_page_id=page_home3679091496351&mallCode=1&pageListType=4&imgRatio=3-4&scici=WomenHomePage~~ON_Banner~~nmdnGbtgQuAjWs7_rqtivmYjRmp3rK	https://us.shein.com/Women-Knit-Sweater-p-32586913.html
+AliExpress	https://www.aliexpress.us/item/3256805390319652.html?spm=a2g0o.productlist.main.1.b50c23efWg7jeK&algo_pvid=b6ab00a1-24dd-9df3-ff9b-738be5b81cf1&algo_exp_id=135be21b-246b-d750-7653-c10474783f42-0&pdp_npi=4%40dis%21USD%2112.34%218.99%21%21%2112.34%218.99%21%401104ce97bc7b5566331fa02229a67a61%2188905821672136%21sea%21US%210%21AB&curPageLogUid=Nnz-P4bN7xyV&utparam-url=scene%3Asearch%7Cquery_from%3A&gatewayAdapt=glo2usa4itemAdapt	https://www.aliexpress.us/item/3256805390319652.html
+AliExpress	https://a.aliexpress.com/_mfs-uje	same
+Etsy	https://www.etsy.com/listing/1234567890/personalized-coffee-mug-custom-name?click_key=07c887085c82e56df7a9d561b5b411b632ebf8b0%3A1234567890&click_sum=988cc3d7&ref=hp_rv-1&pro=1&sts=1&frs=1&sr_prefetch=1&pf_from=shop_home&listing_id=1234567890&listing_slug=personalized-coffee-mug-custom-name&plkey=19d8cfd02760141b119441617ba6e540d8e6291e	https://www.etsy.com/listing/1234567890/personalized-coffee-mug-custom-name
+Etsy	https://www.etsy.com/listing/1234567890/mug?ga_order=most_relevant&ga_search_type=all&ga_view_type=gallery&ga_search_query=mug&ref=sr_gallery-1-3&organic_search_click=1&variation0=8892115685	https://www.etsy.com/listing/1234567890/mug?variation0=8892115685
+Etsy	https://etsy.me/xri9ydB	same
+Shopify store	https://shop.example-store.com/products/canvas-tote?variant=29326654766140&_pos=1&_sid=c9e85875e&_ss=r&utm_source=facebook&utm_medium=paid&utm_campaign=bf2026&fbclid=kcXgnEPhShkAVJTuq6F_HqSP5RAhVH-PRhA5sgEsBa9qQC1fYwaTipdjqJWnvyhzoiFp3oBguabUvhFI	https://shop.example-store.com/products/canvas-tote?variant=29326654766140
+Google Search	https://www.google.com/search?q=starter+bushings&sca_esv=db0f1646881c24f1&rlz=1C1GCEA_enUS1000US1000&sxsrf=AE3TifN425yjwvqOFBoNHblsnBsdCAlLxxBe5ttQJ9JbXHKMT_nmNpSV32dtI3COA7V%3A1733700000000&ei=40cLuNiB9HCRa4bECrlFZZ&ved=0ahUKEwinE5sHOjI2VStGWnb9s_sl-ncOrAKmCZnRXe49k7F&uact=5&oq=starter+bush&gs_lp=Egxnd3Mtd2l6LXNlcnAipEPgaRI7gL2O-ltFbLAN0aBxx1UdOjyHZKpTgyZ_dY0_zvw5zZxulYFysGX59yGlKdTDxX1Fk4HESIfE-scvTnMwtHDZ3Xoq_3_LIaE5AncVIQ06pRTvWk6D&sclient=gws-wiz-serp&client=firefox-b-1-d&biw=1920&bih=969&dpr=1	https://www.google.com/search?q=starter+bushings
+Google Search	https://www.google.com/search?q=usb+c+hub&tbm=shop&sxsrf=fnRKjSj8gaDL2TAQPEirR0ISa3M7jAaQoFLPqQfe5oLyvzbiNblUhD6B-C9W&ei=jClaLLQTWWvGpKDqTbqWUi&ved=CdRV1dV7Q2j3j6QH-HcuJY5GCTtuTzFuzOuXWbpE&uact=5	https://www.google.com/search?q=usb+c+hub&tbm=shop
+Google Maps	https://maps.app.goo.gl/NOICsOQzYrrExAZ7T?g_st=ic	https://maps.app.goo.gl/NOICsOQzYrrExAZ7T
+Google Maps	https://www.google.com/maps/place/Zilker+Park/@30.2669624,-97.7728594,15z/data=!4m6!3m5!1s0x8644b50e17940e18:0x98ffbfc24a1f2979!8m2!3d30.2669624!4d-97.7728594!16zL20vMDJEeUR?entry=ttu&g_ep=EgoyMDI0MTIwNC4wIKXMDSoASAFQAw%3D%3D	https://www.google.com/maps/place/Zilker+Park/@30.2669624,-97.7728594,15z/data=!4m6!3m5!1s0x8644b50e17940e18:0x98ffbfc24a1f2979!8m2!3d30.2669624!4d-97.7728594!16zL20vMDJEeUR
+Google Docs	https://docs.google.com/document/d/1fSkK0Qp0iR3v9thQCuW7gX-ZraRwfECZHRGeRkKORyz/edit?usp=sharing	https://docs.google.com/document/d/1fSkK0Qp0iR3v9thQCuW7gX-ZraRwfECZHRGeRkKORyz/edit
+Google Drive	https://drive.google.com/file/d/1kRypU3sYTAphJTn1A2Dy_9jXgTIsGMf3/view?usp=drive_link&resourcekey=0-VPrsaunvayAYCo_cH_p31A	https://drive.google.com/file/d/1kRypU3sYTAphJTn1A2Dy_9jXgTIsGMf3/view?resourcekey=0-VPrsaunvayAYCo_cH_p31A
+YouTube	https://youtu.be/dQw4w9WgXcQ?si=717kmcGyWG6ncH2a	https://youtu.be/dQw4w9WgXcQ
+YouTube	https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLyKckth0J7Yx-i3yzXlxXNlvRhCjdiWc0&index=3&pp=gAQBiAQB&si=Cj61v52rDyKmHof6	https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLyKckth0J7Yx-i3yzXlxXNlvRhCjdiWc0&index=3
+YouTube	https://youtube.com/shorts/VNfzy4Y1tgu?si=XMzSEf8x-a3Qm_Ea&feature=share	https://youtube.com/shorts/VNfzy4Y1tgu
+YouTube	https://m.youtube.com/watch?v=dQw4w9WgXcQ&feature=youtu.be&t=30s	https://m.youtube.com/watch?v=dQw4w9WgXcQ&t=30s
+YouTube	https://www.youtube.com/live/X0Su44yZ0sf?si=ac1iEt5v7as8P-04&t=120	https://www.youtube.com/live/X0Su44yZ0sf?t=120
+YouTube	https://music.youtube.com/watch?v=dQw4w9WgXcQ&si=_Eo9Lr9UtldTz9V6&feature=share	https://music.youtube.com/watch?v=dQw4w9WgXcQ
+Spotify	https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC?si=7c2962a141072ec1&context=spotify%3Aplaylist%3A37i9dQZF1DXcBWIGoYBM5M&nd=1&dlsi=e713f4562950de54	https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC
+Spotify	https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M?si=27ef26198c77e927&pi=a-mYTVQkDUe7IrTN	https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M
+Spotify	https://open.spotify.com/episode/MvBccDTHAL132b-Qsa36jk?si=db8558700fa303dd&t=1234	https://open.spotify.com/episode/MvBccDTHAL132b-Qsa36jk?t=1234
+Apple Music	https://music.apple.com/us/album/some-album/1440000000?i=1440000001&ls=1&uo=4&at=1000lomfr&ct=m5B9IWcQ4u	https://music.apple.com/us/album/some-album/1440000000?i=1440000001
+App Store	https://apps.apple.com/us/app/discord-talk-chat-hang-out/id985746746?pt=123456&ct=homepage_banner&mt=8&uo=4	https://apps.apple.com/us/app/discord-talk-chat-hang-out/id985746746
+Netflix	https://www.netflix.com/title/80100172?s=i&trkid=344236186&vlang=en&clip=81223131	https://www.netflix.com/title/80100172?vlang=en&clip=81223131
+Steam	https://store.steampowered.com/app/1091500/Cyberpunk_2077/?snr=1_7_15__13&curator_clanid=94682808	https://store.steampowered.com/app/1091500/Cyberpunk_2077/
+Instagram	https://www.instagram.com/p/C1Tn9rE-dDh/?igsh=6GJ8QajwXoD58pFfhfmD%3D%3D&img_index=1	https://www.instagram.com/p/C1Tn9rE-dDh/?img_index=1
+Instagram	https://www.instagram.com/someone.handle?igsh=n4TaevNvWY0BIWuofp_E&utm_source=qr	https://www.instagram.com/someone.handle
+Instagram	https://www.instagram.com/reel/DClqPvk8mDT/?utm_source=ig_web_copy_link&igsh=IeUms25rsd-k6Jpd14Emgdre==	https://www.instagram.com/reel/DClqPvk8mDT/
+Facebook	https://www.facebook.com/share/r/17qRY6osLb/?mibextid=MwCSwCQ-	https://www.facebook.com/share/r/17qRY6osLb/
+Facebook	https://www.facebook.com/somepage/posts/pfbid02B76gbTMYZVTUo8foAwozTgPLqj2561q7_5LIwERhL84XXuav2B4RTVlGX7OFl?__cft__[0]=AZEZDNlI-HXPiINABKlCOhLbJPSkG2-vc0We5rXf2acoA4CsBzrA8RyfBBf7yEKoEXW6x0qyvDbfOW5m4qL__Plcjan3Zmso4-PwBwpw6cmQozp4FbKLSNBLxLhwxQ8Xpy70gIGFI3QBw3QbZlBvU7jK&__tn__=%2CO%2CP-R	https://www.facebook.com/somepage/posts/pfbid02B76gbTMYZVTUo8foAwozTgPLqj2561q7_5LIwERhL84XXuav2B4RTVlGX7OFl
+Facebook	https://m.facebook.com/story.php?story_fbid=pfbid0r260RYyz65LwFcD9r3j5UXyWHno21UZFaIMm9Jt33gTS0Irs20E6Jq9r0ww1&id=100012345678901&mibextid=Nif5oz	https://m.facebook.com/story.php?story_fbid=pfbid0r260RYyz65LwFcD9r3j5UXyWHno21UZFaIMm9Jt33gTS0Irs20E6Jq9r0ww1&id=100012345678901
+Facebook	https://www.facebook.com/watch/?v=1234567890123456&ref=sharing&rdid=1Ig0ODb1xfLhBY5S&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2Fv%2FvVijI0EkJ%2F	https://www.facebook.com/watch/?v=1234567890123456
+Threads	https://www.threads.net/@someone/post/C1W6ZW4e9ix?xmt=AQKyfquOieHpaZ-k_h8D8bbaa_zOAHK6GxpDTmr9P3&slof=1	https://www.threads.net/@someone/post/C1W6ZW4e9ix
+TikTok	https://www.tiktok.com/@someone/video/9009973493593822052?is_from_webapp=1&sender_device=pc&web_id=6557842828950348783&_r=1&_t=8ioryrx5Ny7&u_code=TILMhlke-uPd&share_app_id=1233&share_item_id=9009973493593822052&source=h5_m&timestamp=1733700000&user_id=8336668320176629808&sec_user_id=MS4wLjABAAAAZQjOY2yrBiVNlgr-r27tH7qNhIF47DeJEvG85CI46I_tzGwUBqrz&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=4537371953754705710&share_link_id=d5e0d981-4feb-c679-715a-e5693ac569c5&checksum=f60a13a43c3c980e57c506350c9eedc2f000d881033f893cf05034059b94f088&tt_from=copy&language=en	https://www.tiktok.com/@someone/video/9009973493593822052
+TikTok	https://vm.tiktok.com/ZMUeF9XtU/	same
+X	https://x.com/someone/status/1865925019505014733?s=46&t=U1rDcU4KuiQq9G2nS96mE7	https://x.com/someone/status/1865925019505014733
+X	https://twitter.com/someone/status/1865223705301461947?s=20&t=64XzHnS0N-6BJa7QvF-jJ8&ref_src=twsrc%5Etfw%7Ctwcamp%5Etweetembed%7Ctwterm%5E1865785838789450913%7Ctwgr%5E73c5e5460a84b6a6444e3f680a5cd28413863080%7Ctwcon%5Es1_&ref_url=https%3A%2F%2Fexample.com%2F	https://twitter.com/someone/status/1865223705301461947
+Reddit	https://www.reddit.com/r/AskReddit/comments/1h9srjh/what_is_something_you_learned_late/?share_id=fjmmxoTsnk8b-UTBS6jFJ&utm_content=2&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1	https://www.reddit.com/r/AskReddit/comments/1h9srjh/what_is_something_you_learned_late/
+Reddit	https://www.reddit.com/r/buildapc/s/nLZhJih2VL	same
+Reddit	https://old.reddit.com/r/buildapc/comments/1h9abcd/title/?context=3&utm_source=share	https://old.reddit.com/r/buildapc/comments/1h9abcd/title/?context=3
+LinkedIn	https://www.linkedin.com/posts/jane-doe_activity-7271939760999582998-TgtT?utm_source=share&utm_medium=member_desktop&rcm=ACoAAy97aLuri9MXIKatT4dGOHjMjpxXGNOhm9I	https://www.linkedin.com/posts/jane-doe_activity-7271939760999582998-TgtT
+LinkedIn	https://www.linkedin.com/jobs/view/4012345678/?trackingId=XVfvtBsfv3hj1RLa7AtPGT%3D%3D&refId=8zSpIij20lfWO4e8s34_00%3D%3D&trk=public_jobs_topcard-title&alternateChannel=search&eBP=CwEAAAGTMLDc0E3vE0U0DxJMxItpmhpRnduxiW_y1zjKIpdP1FZnI-GZiMOtDWtx3dZeUbYv6YL6GokzszhBO7LTiWSi2uqGyci7YRpSwJey6p-oIZCndibRXlmXeGJOnJgIX7LkdSVBVkyP5Z8O3J_rrUR6YktE2taXfZUmaiJngXWlogiFSMCks8smxX4c1HkKihrfEqCXTWOg	https://www.linkedin.com/jobs/view/4012345678/
+Pinterest	https://www.pinterest.com/pin/123456789012345678/?invite_code=abcaeaf009f67107f9e846b736dc8cf6&sender=542263203851443413&sfo=1&mweb_unauth_id=9b60d854ef8e7a53b9ce4a2593c77ec9	https://www.pinterest.com/pin/123456789012345678/
+Yelp	https://www.yelp.com/biz/some-cafe-austin?uid=iqlceue_9u5lvR1GFGq1Q3&utm_campaign=www_business_share_popup&utm_medium=copy_link&utm_source=(direct)	https://www.yelp.com/biz/some-cafe-austin
+Snapchat	https://www.snapchat.com/add/someone?share_id=wmvOGQHZlIMbvndjaHbP14&locale=en-US	https://www.snapchat.com/add/someone?locale=en-US
+NYT	https://www.nytimes.com/2026/12/08/technology/some-story.html?unlocked_article_code=1.DK_U.1MOMOVRBnLod&smid=url-share	https://www.nytimes.com/2026/12/08/technology/some-story.html?unlocked_article_code=1.DK_U.1MOMOVRBnLod
+NYT	https://www.nytimes.com/2026/12/08/us/story.html?smid=nytcore-android-share&referringSource=articleShare&sgrp=c-cb&ugrp=c	https://www.nytimes.com/2026/12/08/us/story.html
+MSN	https://www.msn.com/en-us/news/technology/some-story/ar-AA1eYapl?ocid=winp1taskbar&cvid=3656cb7ce374b4cc7e947cda776e7512&ei=12	https://www.msn.com/en-us/news/technology/some-story/ar-AA1eYapl
+Bloomberg	https://www.bloomberg.com/news/articles/2026-12-08/some-story?srnd=homepage-americas&embedded-checkout=true&leadSource=uverify%20wall&sref=pZcHH_dU	https://www.bloomberg.com/news/articles/2026-12-08/some-story
+Forbes	https://www.forbes.com/sites/someone/2026/12/08/some-story/?sh=3302442e748c	https://www.forbes.com/sites/someone/2026/12/08/some-story/
+Substack	https://example.substack.com/p/some-post-title?utm_source=post-email-title&publication_id=956801&post_id=123270137&utm_campaign=email-post-title&isFreemail=true&r=zlubg&triedRedirect=true&utm_medium=email	https://example.substack.com/p/some-post-title
+Medium	https://medium.com/@someone/some-title-0ee7d5aeea18?source=social.tw&sk=4aab16cf997a6c304a26e647a4e838b4	https://medium.com/@someone/some-title-0ee7d5aeea18?sk=4aab16cf997a6c304a26e647a4e838b4
+Wikipedia	https://en.wikipedia.org/wiki/Link_rot?wprov=sfla1	https://en.wikipedia.org/wiki/Link_rot
+The Verge	https://www.theverge.com/2026/12/8/2412345/some-story?utm_source=flipboard&utm_medium=referral&utm_campaign=theverge&utm_content=articleshare	https://www.theverge.com/2026/12/8/2412345/some-story
+WSJ	https://www.wsj.com/tech/some-story-dced0402?st=bgoV69WcWM&reflink=desktopwebshare_permalink	https://www.wsj.com/tech/some-story-dced0402?st=bgoV69WcWM
+Fox News	https://www.foxnews.com/politics/some-story?intcmp=tw_fnc&msockid=1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d	https://www.foxnews.com/politics/some-story
+Booking.com	https://www.booking.com/hotel/us/some-hotel-austin.html?aid=304142&label=gen173nr-1FCAEoggI46AdIM1gEaG2IAQGYATG4ARfIAQzYAQHoAQH4AQKIAgGoAgO4DeIjqIrBcb3thVN-gIa62iYDmvuKc2oZsueimUwrCgZcNTMbEUXD-vvJFQ0ZJB6cYodReXL37WxWNbHe&sid=2c8b76c3ce8f250bcb1c97be550f04d3&all_sr_blocks=690773241_0_2_0_0&checkin=2026-12-20&checkout=2026-12-22&dest_id=-2765609&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1733700000&srpvid=4c59bf4b9125bc5d&type=total&ucfs=1&	https://www.booking.com/hotel/us/some-hotel-austin.html?checkin=2026-12-20&checkout=2026-12-22&group_adults=2&group_children=0&no_rooms=1
+Airbnb	https://www.airbnb.com/rooms/12345678?source_impression_id=p3_1733700000_P3XanYRjvFNUXNCm&check_in=2026-12-20&check_out=2026-12-22&guests=1&adults=2&s=67&unique_share_id=baf0273e-9710-6774-cca1-1c013991f274&viralityEntryPoint=1	https://www.airbnb.com/rooms/12345678?check_in=2026-12-20&check_out=2026-12-22&guests=1&adults=2
+Zillow	https://www.zillow.com/homedetails/123-Main-St-Austin-TX-78701/12345678_zpid/?utm_campaign=zillowwebmessage&utm_medium=referral&utm_source=txtshare	https://www.zillow.com/homedetails/123-Main-St-Austin-TX-78701/12345678_zpid/
+Mail and ads	https://www.example-news.com/2026/12/08/story?utm_source=newsletter&utm_medium=email&utm_campaign=daily&mc_cid=337a72e0e1&mc_eid=f56b8c6adc	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://www.example-news.com/2026/12/08/story?__hstc=705767184.2c62f9cdd47b9352ef078ecd144d6de5.7546534657649.9025924174700.2477743604354.12&__hssc=443159109.1.1410138710501&__hsfp=9082325583&_hsenc=p2ANqtz-vbs9Sd3TI6INrCik3Ba9IiX6AqwF006jn3yxEe38q2P2MsxeyA8uwuIwuKX7o1bTk7G6cc&_hsmi=715262764	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://www.example-news.com/2026/12/08/story?_kx=xWQPYksg69mYJiDit7a2ZdABKaZSMHn9btRWLhorENhZ.BE1GpR&utm_source=klaviyo	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://www.example-news.com/2026/12/08/story?sfmc_id=12443374&et_rid=481121948&et_cid=5390758&s_cid=em_HbaEesqOn1&cid=em_WTXRYU6GVz	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://www.example-news.com/2026/12/08/story?oly_enc_id=6684CXGVX2MOE&oly_anon_id=MLXq1NbLgGn8RNiMRwUi&_bta_tid=e-iFv0cyT0ssSduxx3V_Q_jtyFWFJESMbVO7v-pt3EKERfwhY_P2mVpTcvOl&_bta_c=-jnkfwimwKbUAWlPA6O18gP6QGgdZ7	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://www.example-news.com/2026/12/08/story?gad_source=1&gclid=mGB8K7RKa8kP-L0bdaStKfsiB0nRYy6vxWQKTIHIqcowDEn2o1jr5200PudgWtI1kDywfJtzhTlIaYyaPKOw9xHBrw_BwE&gbraid=0AAAAADWWI5HBJ2J_yS-5WL1L46&wbraid=DbOltwwuUy2X4ZIuQ5apz6DWr3DAY3x8_oqVoVEQ&gclsrc=aw.ds&srsltid=FW7Dmw3NABdGvr4oWmwPyBwFD4YL-fWKlb9QVGksTztannYVIns15AmMnMN0ardsX6av_51AIbQjm05y&_gl=1*0MFxCJ*_ga*a5MJAiVdBA3-OKxtWS3p*_ga_RZAGTJX94L*Pxa9FIobq_B7_7NW-egz2lpDEEzbgohZw5EmXqSl	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://www.example-news.com/2026/12/08/story?fbclid=IwZXh0bgNhZW0CMTEAARP9aoSkwRyC9dy86ecIr3it8PfeFuEt0n1QiN6FA0D0yMixXGKyEpDQ9jSGdPajZ8jskqV7BgOn0FeQAxr7OOJ5ZnS4VQBzaSgApv_aem_4Q4d0q8spSKYuch7ihLbYb&ttclid=a9z4u5tfdSuE27g11IZeWAd8awxHTsVuVtvyzhys&twclid=0yJwA9uQUnFr0SlyJnsaWVAMAqe6ZY&msclkid=b9fc618cf527d3bee1ce16a45a595a7f&epik=dj0yJnU96YmjUNp-Z2vevCtB31pwyb_5SOaRXQK93R6S66_m&ScCid=ad063973-c785-4ac1-5cb4-909940a4b6c2&rdt_cid=3230375299707689771&li_fat_id=24e6a284-45d8-81ff-f95c-ca1c59c8f909&yclid=38827142528937696111	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://www.example-news.com/2026/12/08/story?ef_id=APwnwBIKFh2fKrmu6VFO:G:s&s_kwcid=AL!1040!3!266332181306!e!!g!!link+cleaner&pi_ad_id=464654928158&mkt_tok=9hkhuIVCfXCeDr3vEFJ0ZjesARtq95zNj72-XDuSZgdled2YxzVnF089DT5oAxbISQUllsFoj_rPIQSHXVfmcfIZdzyynWo1D2X4jCrKkzYXsaQxiNPQ2y3zSHBXXlmWi1xeeZIFV4Yen-4SvBF-yK	https://www.example-news.com/2026/12/08/story
+Mail and ads	https://shop.example.org/sale?utm_source=newsletter&utm_medium=email&_kx=aSJkc5ERKmBWQTzLS4JqLVKAbfH9R1cMI5bBMPaAWuKp&_ke=9ccRQS67aG08zfz8Y3ZSyCNCR0vE_8Z0reD4AumH&ref=xHDp0uwsEI&campaign_id=741356&tracking_id=4uWwpQFpfdC4Py-1apSdCDi3475RqA	https://shop.example.org/sale
+Mail redirect	https://us12.list-manage.com/track/click?u=c3f0d78361ce57e73b06152b5&id=ed119f787f&e=169dc4885f	same
+Mail redirect	https://u1234567.ct.sendgrid.net/ls/click?upn=u001.9xLJObv0zsr-Dv59uOcnT_8ihNU-yPSEEiEiosyDImvFqQaPOMhP78n05Kb9w-AUhXXgDHJv7-VussqBv3TWhOOVD5OhtyuCYnu9EM8tyiFolaIG_sI5--aMk-0-HJkdcTfQKF2vhD2u6FaA0h3kEWCob2PcHeMzVCfmZ1nMs4q_Msy966i6EOvILkAqe5lMYvq1E0SCWxDxJQJUgfYKiKkVTs8M5ms_xPaKZX-EBEqq8SQPpxm0PqOaWtr6B7qGOj5kKDlNeYp7JFk5XbW8DNwXc_QG9yDl6IrF7auC6a5Z	same
+Mail redirect	https://click.e.example-store.com/?qs=d6271f0b39180783bb2a6176ca1994cd7a05ed999b2262c35af28e31f8f5d1dd5e81c9e7b1aafaf09e138e4f9b44ace1dbde6bca161f9aef0bbfa7837693255e14c874e0baad3ed81f8313f1f13391ba	same
+Mail redirect	https://www.google.com/url?q=https://example.org/page?utm_source%3Dnewsletter&sa=D&source=editors&ust=5845254990652042&usg=AOvVawAgs4654TrGVijKWFqmBOjT	https://example.org/page
+Mail redirect	https://l.facebook.com/l.php?u=https%3A%2F%2Fexample.org%2Fpage%3Ffbclid%3DIwARZnnOw7GmcY0mi99UFD36w38fLXAW2k314T9gEy2hkq9f7wSHmsJ55gLHsajr&h=AT0e3nHDCCNvC_0u4kU8dfeVIi57xYiiXMeYO0GksqZp3Syxja1WHf7VwRIFEoIuxbOZAzeLK_9ZtxskxvnJqrtJSGBt-N82618cmzgmC_-WMRbfyvhNNFvJIS3	https://example.org/page
+Keep access	https://www.dropbox.com/scl/fi/m2o6eahgrxmgomxrseg5y/report.pdf?rlkey=ii07msvb62k0x9rkb0eiyvzlg&st=nrvuobpr&dl=0	same
+Keep access	https://us02web.zoom.us/j/77565144871?pwd=1wCDmcVauJYhWUiIfAXuAiVN7wQw05Ys	same
+Keep access	https://discord.gg/xAHRQ4BE	same
+Wrapper	https://www.youtube.com/redirect?event=video_description&redir_token=QUFFLUhqbOjleGub82d8Aevy86nQ15BDbShS94hxiOzm6GBq_KgZUCK-VmjIcMrNJ56ol&q=https%3A%2F%2Fexample.org%2Fshop%3Futm_source%3Dyoutube&v=dQw4w9WgXcQ	https://example.org/shop
+Wrapper	https://l.instagram.com/?u=https%3A%2F%2Fexample.org%2Fpage%3Futm_source%3Dig%26fbclid%3DPAZXh0bgNhZW0CMTEAAaB-0MGmtQeW-WgHdWPEXos6OskTitBND-TMHXXzWFW0px3AESdEMoQT1QtJbo&e=AT0jHQZXJbTlWO2CrKdWo7-hTG-AZs8gD_aSHo8ZdX0b4oOZZUtvEnq8ejIo_XMVe0iKomsZhqc0d9BOF8F	https://example.org/page
+Wrapper	https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwifwdM6mJDzvR4MqBuQOYpbt0kbtxIdj1JF3awCWVH&url=https%3A%2F%2Fwww.example.org%2Farticle%3Futm_campaign%3Dx&usg=AOvVawe1du1LsFjDLgAJzVB8tpgq&opi=89978449	https://www.example.org/article
+Wrapper	https://nam12.safelinks.protection.outlook.com/?url=https%3A%2F%2Fexample.org%2F%3Futm_source%3Dx&data=05%7C02%7Cbl1_8fToiaX7f6ixa1mUJGiPHtAIjZmWL_mNyil0EVKy-2CHWRGvzm6ibGdvt22VquxCzsTcleDaR8CF&sdata=GPum2XpYNtRt0e67hdPTNZ52OuvMEtv0QvQN5f1S%3D&reserved=0	same
+Short link	https://t.co/8F2EsxKwm5	same
+Short link	https://lnkd.in/g-gxiagD	same
+Short link	https://bit.ly/QdBCzsf	same
+Mail redirect	https://d2v8xc04.na1.hubspotlinks.com/Ctc/y_vo+113/d2v8xc04/VWBkDntr33ZLkAiLTg9OqDmPSDn1YQrfZYeK2UrLHv/-QZKNwINcs1WHyfnBfLQarit2WzvUcJT69lM4--EQIAI-In8_s8xfg2Ib4y6	same
+Mail redirect	https://mandrillapp.com/track/click/10368046/example.org?p=EcgcgRYKWHHue6nEBDPH2a1BGb-dhEiwHEgHUh1x0IeYLvcbaFWBE-bR1bPqSivG-GhqOdo3KZoPosd6nO8RaE0XiMhlAU3Maeupeuz4BRKSXEwEewogv8SBOA6i-YyyQBBEbUbpgoP4pVdRqImtGbJk5WGokShuvEV2-KCKFGv-7Mt0SDil2kPmpZsmX88yejX4V7-e	same
+AMP	https://www.google.com/amp/s/www.example-news.com/2026/12/08/story.amp.html?utm_source=twitter	https://www.example-news.com/2026/12/08/story.amp.html
+AMP	https://www-example-news-com.cdn.ampproject.org/c/s/www.example-news.com/2026/12/08/story/amp/	https://www.example-news.com/2026/12/08/story/amp/
+Encoding	https://www.example-news.com/story?utm%5Fsource=newsletter&id=4	https://www.example-news.com/story?id=4
+Encoding	https://www.example-news.com/story?utm%255Fsource=newsletter&id=4	https://www.example-news.com/story?id=4
+Encoding	https://www.example-news.com/story?UTM_Source=newsletter&FBCLID=uRhGUgmGeWIHdwmvwZEN-IJvD0QSWwGXPsryOyPd&Id=4	https://www.example-news.com/story?Id=4
+Fragment	https://www.example-news.com/story#utm_source=newsletter&utm_medium=email	https://www.example-news.com/story
+Fragment	https://www.example-news.com/story?id=4#section-2	https://www.example-news.com/story?id=4#section-2
+Fragment	https://www.example-news.com/story#:~:text=link%20rot	https://www.example-news.com/story#:~:text=link%20rot
+Fragment	https://app.example.com/#/products/42?tab=specs	same
+Path	https://www.amazon.com/gp/help/customer/display.html/ref=hp_left_v4_sib?nodeId=GKM69DUUYKQWKWX7	https://www.amazon.com/gp/help/customer/display.html/?nodeId=GKM69DUUYKQWKWX7
+International	https://www.amazon.com.au/dp/B0ABCDEFGH/ref=cm_sw_r_apan_dp_JRJY2O7ZBEIF1W3BRMHF?psc=1	https://www.amazon.com.au/dp/B0ABCDEFGH/
+International	https://www.amazon.ca/-/fr/dp/B0ABCDEFGH?ref_=ast_sto_dp	https://www.amazon.ca/-/fr/dp/B0ABCDEFGH
+International	https://www.ebay.com.au/itm/460184538418?hash=item255f847b6a:g:NQG-oF5cYA4Gj8Pk&_trkparms=swPv16ToYTyXTMzD97qB2sd72s6A6RLtgXTQOXhV	https://www.ebay.com.au/itm/460184538418
+International	https://www.ebay.fr/itm/Titre-Annonce/180684335725?_trksid=p2047675.l2557	https://www.ebay.fr/itm/180684335725
+Mobile	https://mobile.twitter.com/someone/status/1865864668769666410?s=21	https://mobile.twitter.com/someone/status/1865864668769666410
+Keep	https://accounts.google.com/v3/signin/identifier?continue=https%3A%2F%2Fmail.google.com%2F&service=mail&flowName=GlifWebSignIn	same
+Keep	https://checkout.stripe.com/c/pay/cs_live_C0q5n7bY_1ef1dWXYyL32uF9yc4dg981mRh1MU210Usv5qKEn_-GED5Mp0RA#fidkdWxOYHwnPyd1blpxYHZxWjA0ULXTblRF0GRHeSW7_jkmFTg5z7k_HDefls6_W4LC	same
+Keep	https://www.paypal.com/checkoutnow?token=EC-NPGTMX9ZUCB4JHRXM	same
+Keep	https://example-cdn.com/download/report.zip?token=vNtFQSzFL14lljuZAtAJEifAF4p99Aeqr7g7ybtI&expires=1733700000	same
+Keep	https://docs.google.com/forms/d/e/1FAIpQLulgHzCht_hSfj5Ndc6qEAKIC85gldFxglTseIAa5h9l7uSJCMT/viewform?usp=pp_url&entry.123456789=Sam&entry.987654321=Yes	https://docs.google.com/forms/d/e/1FAIpQLulgHzCht_hSfj5Ndc6qEAKIC85gldFxglTseIAa5h9l7uSJCMT/viewform?entry.123456789=Sam&entry.987654321=Yes
+Keep	https://docs.google.com/spreadsheets/d/1Y6T-yzUgS31kGUR8FHtF7dOEbVTFBfEItTu5xs3MYUh/edit?gid=0#gid=0	same
+Keep	https://github.com/owner/repo/blob/main/README.md?plain=1#L10	same
+Keep	https://www.washingtonpost.com/politics/2026/12/08/story/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0In0.abc	https://www.washingtonpost.com/politics/2026/12/08/story/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyZWFzb24iOiJnaWZ0In0.abc
+Keep	https://www.theatlantic.com/ideas/archive/2026/12/story/680000/?gift=AbCdEfGhIjKlMnOp&utm_source=copy-link&utm_medium=social	https://www.theatlantic.com/ideas/archive/2026/12/story/680000/?gift=AbCdEfGhIjKlMnOp
+Keep	https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=1m30s	same
+Keep	https://en.wikipedia.org/wiki/URL	same
+Message	<https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AfkotmMnvnoEb88LyUrXtQwd0jei8xemkw9%2F6SO4WchazY8Y9W2qbG6fK46zV1n0dIv2rqRoagkfsaPdjT6sQYTViJ2Jacd%2FMV5lf7knSTB9iqHX7imKVWndw%3D%3D%7Ctkp%3ABk9SRWge6vUlj>	https://www.ebay.com/itm/187623841750
+Message	||https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AfkotmMnvnoEb88LyUrXtQwd0jei8xemkw9%2F6SO4WchazY8Y9W2qbG6fK46zV1n0dIv2rqRoagkfsaPdjT6sQYTViJ2Jacd%2FMV5lf7knSTB9iqHX7imKVWndw%3D%3D%7Ctkp%3ABk9SRWge6vUlj||	https://www.ebay.com/itm/187623841750
+Message	check this out: https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AfkotmMnvnoEb88LyUrXtQwd0jei8xemkw9%2F6SO4WchazY8Y9W2qbG6fK46zV1n0dIv2rqRoagkfsaPdjT6sQYTViJ2Jacd%2FMV5lf7knSTB9iqHX7imKVWndw%3D%3D%7Ctkp%3ABk9SRWge6vUlj.	https://www.ebay.com/itm/187623841750
+Message	[eBay listing](https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AfkotmMnvnoEb88LyUrXtQwd0jei8xemkw9%2F6SO4WchazY8Y9W2qbG6fK46zV1n0dIv2rqRoagkfsaPdjT6sQYTViJ2Jacd%2FMV5lf7knSTB9iqHX7imKVWndw%3D%3D%7Ctkp%3ABk9SRWge6vUlj)	https://www.ebay.com/itm/187623841750
+Message	(see https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AfkotmMnvnoEb88LyUrXtQwd0jei8xemkw9%2F6SO4WchazY8Y9W2qbG6fK46zV1n0dIv2rqRoagkfsaPdjT6sQYTViJ2Jacd%2FMV5lf7knSTB9iqHX7imKVWndw%3D%3D%7Ctkp%3ABk9SRWge6vUlj)	https://www.ebay.com/itm/187623841750
+Message	**https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AfkotmMnvnoEb88LyUrXtQwd0jei8xemkw9%2F6SO4WchazY8Y9W2qbG6fK46zV1n0dIv2rqRoagkfsaPdjT6sQYTViJ2Jacd%2FMV5lf7knSTB9iqHX7imKVWndw%3D%3D%7Ctkp%3ABk9SRWge6vUlj**	https://www.ebay.com/itm/187623841750
+Message	https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AfkotmMnvnoEb88LyUrXtQwd0jei8xemkw9%2F6SO4WchazY8Y9W2qbG6fK46zV1n0dIv2rqRoagkfsaPdjT6sQYTViJ2Jacd%2FMV5lf7knSTB9iqHX7imKVWndw%3D%3D%7Ctkp%3ABk9SRWge6vUlj\nhttps://youtu.be/dQw4w9WgXcQ?si=8gRma4D-3Ocdda5f	https://www.ebay.com/itm/187623841750 https://youtu.be/dQw4w9WgXcQ
+Message	a: https://x.com/someone/status/1865000000000000001?s=46&t=RAMgYEXF7OACmiE6OpLqaX, b: https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC?si=8abe1fb413030b57!	https://x.com/someone/status/1865000000000000001 https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC
+Message	https://en.wikipedia.org/wiki/Bushing_(engineering)?wprov=sfla1	https://en.wikipedia.org/wiki/Bushing_(engineering)
+Message	"https://www.example-news.com/story?utm_source=x"	https://www.example-news.com/story
+Edge	https://www.example-news.com/story?id=4&amp;utm_source=newsletter&amp;page=2	https://www.example-news.com/story?id=4&page=2
+Edge	HTTPS://WWW.EBAY.COM/itm/187623841750?hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&_trkparms=x	HTTPS://WWW.EBAY.COM/itm/187623841750
+Edge	https://www.ebay.com:443/itm/187623841750?_trksid=p2047675	https://www.ebay.com:443/itm/187623841750
+Edge	https://www.example-news.com/story?utm_source=a&utm_source=b&id=4	https://www.example-news.com/story?id=4
+Edge	https://www.example-news.com/story?utm_source&fbclid&id=4	https://www.example-news.com/story?id=4
+Edge	http://www.example-news.com/story?utm_medium=email	http://www.example-news.com/story
+Edge	https://www.example-news.com./story?gclid=abc123	https://www.example-news.com./story
+Edge	https://www.example-news.com/story?	same
+Strip default	https://www.bbc.com/news/articles/c0lw0x9g8wjo?at_medium=RSS&at_campaign=rss&xtor=AL-72&lid=abc123	https://www.bbc.com/news/articles/c0lw0x9g8wjo
+Strip default	https://www.theguardian.com/world/2026/dec/08/example-story?CMP=share_btn_url&sfnsn=mo	https://www.theguardian.com/world/2026/dec/08/example-story
+Strip default	https://www.cnn.com/2026/12/08/politics/example/index.html?iid=cnn_buildContentRecirc_end_recirc&recs_exp=up-next-article-end&tenant_id=popular.en	https://www.cnn.com/2026/12/08/politics/example/index.html
+Strip default	https://www.washingtonpost.com/politics/2026/12/08/example/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9&itid=sf_politics_subnav&location=alert	https://www.washingtonpost.com/politics/2026/12/08/example/?pwapi_token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9
+Strip default	https://www.reuters.com/world/example-story-2026-12-08/?taid=6755e7a1b2c3&rpc=401	https://www.reuters.com/world/example-story-2026-12-08/
+Strip default	https://apnews.com/article/example-1a2b3c4d5e6f?user_email=8f2e1a&utm_term=Morning&lctg=62b1f3	https://apnews.com/article/example-1a2b3c4d5e6f
+Strip default	https://www.bloomberg.com/news/articles/2026-12-08/example?srnd=homepage-americas&embedded-checkout=true	https://www.bloomberg.com/news/articles/2026-12-08/example
+Strip default	https://www.forbes.com/sites/someone/2026/12/08/example/?sh=4c1d2e3f5a6b&ss=business	https://www.forbes.com/sites/someone/2026/12/08/example/
+Strip default	https://www.businessinsider.com/example-2026-12?international=true&r=US&IR=T	https://www.businessinsider.com/example-2026-12
+Strip default	https://www.npr.org/2026/12/08/nx-s1-1234567/example?ft=nprml&f=1001	https://www.npr.org/2026/12/08/nx-s1-1234567/example
+Strip default	https://www.amazon.com/stores/page/5C6F4B2E-1A2B-4C3D-9E8F-112233445566?ingress=2&visitId=0c9e2f3a-1234-4bcd-9e8f-aabbccddeeff&lp_asin=B0CHX1W1XY&store_ref=bl_ast_dp_brandLogo_sto	https://www.amazon.com/stores/page/5C6F4B2E-1A2B-4C3D-9E8F-112233445566
+Strip default	https://www.amazon.com/s?k=usb+c+cable&crid=2M8F0X7QZ&sprefix=usb+c%2Caps%2C142&ref=nb_sb_ss_ts-doa-p_1_5	https://www.amazon.com/s?k=usb+c+cable
+Strip default	https://www.amazon.com/hz/wishlist/ls/3K2J1H0G9F8E7?ref_=wl_share&viewType=grid	https://www.amazon.com/hz/wishlist/ls/3K2J1H0G9F8E7
+Strip default	https://www.youtube.com/@SomeChannel/videos?si=AbCdEfGhIjKlMnOp&view=0&sort=p	https://www.youtube.com/@SomeChannel/videos?view=0&sort=p
+Strip default	https://www.youtube.com/playlist?list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG&si=AbCdEfGhIjKlMnOp&jct=xyz123	https://www.youtube.com/playlist?list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG
+Strip default	https://www.reddit.com/r/buildapc/comments/1h9xk2a/example_title/?share_id=AbCdEf12345&utm_content=1&utm_medium=android_app&utm_name=androidcss&utm_source=share&utm_term=1&rdt=51234	https://www.reddit.com/r/buildapc/comments/1h9xk2a/example_title/
+Strip default	https://www.instagram.com/reel/DCxYz12AbCd/?igsh=MWQ1ZGUxMzBkMA%3D%3D&utm_source=qr	https://www.instagram.com/reel/DCxYz12AbCd/
+Strip default	https://www.facebook.com/marketplace/item/1234567890123456/?ref=browse_tab&referral_code=marketplace_top_picks&referral_story_type=top_picks&tracking=browse_serp	https://www.facebook.com/marketplace/item/1234567890123456/
+Strip default	https://www.linkedin.com/posts/someone_example-activity-7271234567890123456-AbCd?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAbcdefg	https://www.linkedin.com/posts/someone_example-activity-7271234567890123456-AbCd
+Strip default	https://www.tiktok.com/@someone/photo/7441234567890123456?_d=secCgYIASAHKAESPgo8&_svg=1&checksum=abc&share_app_id=1233&share_item_id=7441234567890123456&sharer_language=en	https://www.tiktok.com/@someone/photo/7441234567890123456
+Strip default	https://www.twitch.tv/videos/2321234567?filter=archives&sort=time&t=1h2m3s	https://www.twitch.tv/videos/2321234567?sort=time&t=1h2m3s
+Strip default	https://soundcloud.com/someone/some-track?si=0f1e2d3c4b5a69788796a5b4c3d2e1f0&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing	https://soundcloud.com/someone/some-track
+Strip default	https://music.apple.com/us/album/some-album/1712345678?i=1712345690&ls=1&app=music	https://music.apple.com/us/album/some-album/1712345678?i=1712345690
+Strip default	https://podcasts.apple.com/us/podcast/some-show/id1234567890?i=1000671234567&r=1234	https://podcasts.apple.com/us/podcast/some-show/id1234567890?i=1000671234567
+Strip default	https://www.costco.com/some-product.product.4000212345.html?EMID=B2C_2026_1208_Savings&cm_mmc=email-_-b2c-_-savings&COSTID=12ab34cd	https://www.costco.com/some-product.product.4000212345.html
+Strip default	https://www.lowes.com/pd/some-product/1000123456?cm_mmc=shp-_-c-_-prd-_-sol-_-ggl-_-PLA&gad_source=1&gclsrc=aw.ds&idProductFound=false	https://www.lowes.com/pd/some-product/1000123456
+Strip default	https://www.ikea.com/us/en/p/billy-bookcase-white-00263850/?cid=sm%7Ccp%7Cus%7Cpin&irgwc=1	https://www.ikea.com/us/en/p/billy-bookcase-white-00263850/
+Strip default	https://www.wayfair.com/furniture/pdp/some-sofa-w001234567.html?piid=12345678&auctionId=abc-123&adTypeId=1&PiID%5B%5D=12345678	https://www.wayfair.com/furniture/pdp/some-sofa-w001234567.html
+Strip default	https://www.nike.com/t/air-max-90-mens-shoes-6n3vKB/CN8490-002?nikemt=true&cp=12345678901_search_&gad_source=1	https://www.nike.com/t/air-max-90-mens-shoes-6n3vKB/CN8490-002
+Strip default	https://www.homedepot.com/s/drill?NCNI-5&searchRedirect=drill&semanticToken=k27r10r00f22000000000e_202612	https://www.homedepot.com/s/drill
+Strip default	https://www.kickstarter.com/projects/someone/some-project?ref=discovery_category_newest&total_hits=1234	https://www.kickstarter.com/projects/someone/some-project
+Strip default	https://www.patreon.com/posts/some-post-123456789?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link	https://www.patreon.com/posts/some-post-123456789
+Strip default	https://www.ticketmaster.com/some-event-tickets/event/0D0060F1A2B3C4D5?brand=ticketmaster&camefrom=CFC_TM_SHARE&irgwc=1&clickid=ABC	https://www.ticketmaster.com/some-event-tickets/event/0D0060F1A2B3C4D5
+Strip default	https://www.indeed.com/viewjob?jk=1a2b3c4d5e6f7a8b&from=shareddesktop_copy&tk=1ieabc123	https://www.indeed.com/viewjob?jk=1a2b3c4d5e6f7a8b
+Strip default	https://github.com/owner/repo/pull/123/files?diff=split&w=1#diff-abc123	same
+Strip default	https://www.goodreads.com/book/show/12345678-some-book?from_search=true&from_srp=true&qid=AbCdEf123&rank=1	https://www.goodreads.com/book/show/12345678-some-book
+Strip default	https://www.zillow.com/homes/for_sale/?searchQueryState=%7B%22pagination%22%3A%7B%7D%7D&utm_campaign=share	https://www.zillow.com/homes/for_sale/?searchQueryState=%7B%22pagination%22%3A%7B%7D%7D
+Keep search	https://www.google.com/search?q=discord+bot+permissions&tbm=isch&sca_esv=abc123&sxsrf=AHTn8zp&ei=XyZ&ved=0ahUKEwj&uact=5&oq=discord+bot&gs_lp=Egxnd3Mtd2l6&sclient=gws-wiz	https://www.google.com/search?q=discord+bot+permissions&tbm=isch
+Keep search	https://www.google.com/maps/search/?api=1&query=coffee+near+austin&query_place_id=ChIJLwPMoJm1RIYRetVp1EtGm10	same
+Keep search	https://www.google.com/maps/dir/?api=1&origin=Austin+TX&destination=Dallas+TX&travelmode=driving&waypoints=Waco+TX	same
+Keep search	https://www.bing.com/search?q=link+cleaner&form=QBLH&sp=-1&ghc=1&lq=0&pq=link+clean&sc=12-12&qs=n&sk=&cvid=0A1B2C3D4E5F	https://www.bing.com/search?q=link+cleaner
+Keep search	https://duckduckgo.com/?q=link+cleaner&t=h_&ia=web	https://duckduckgo.com/?q=link+cleaner&ia=web
+Keep search	https://www.ebay.com/sch/i.html?_nkw=starter+bushings&_sacat=0&_from=R40&_trksid=p4432023.m570.l1313&LH_BIN=1&_udhi=40	https://www.ebay.com/sch/i.html?_nkw=starter+bushings&_sacat=0&LH_BIN=1&_udhi=40
+Keep search	https://www.youtube.com/results?search_query=link+cleaner&sp=EgIQAQ%253D%253D	same
+Keep search	https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG&index=3&t=42s&pp=ygUJcmljayByb2xs	https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=PLx0sYbCqOb8TBPRdmBHs5Iftvv9TPboYG&index=3&t=42s
+Keep search	https://en.wikipedia.org/w/index.php?title=Discord&oldid=1261234567	same
+Keep search	https://en.wikipedia.org/wiki/Discord?oldid=1261234567&wprov=sfla1	https://en.wikipedia.org/wiki/Discord?oldid=1261234567
+Keep search	https://www.reddit.com/r/discordapp/comments/1h9xk2a/comment/m12ab3c/?context=3&share_id=AbCdEf	https://www.reddit.com/r/discordapp/comments/1h9xk2a/comment/m12ab3c/?context=3
+Keep search	https://news.ycombinator.com/item?id=42345678	same
+Keep search	https://www.etsy.com/search?q=custom+mug&ref=search_bar&explicit=1&max=30	https://www.etsy.com/search?q=custom+mug&explicit=1&max=30
+Keep search	https://www.walmart.com/search?q=air+fryer&facet=brand%3ANinja&affinityOverride=default&typeahead=air	https://www.walmart.com/search?q=air+fryer&facet=brand%3ANinja&affinityOverride=default
+Keep search	https://x.com/search?q=%23discord&src=typed_query&f=live	https://x.com/search?q=%23discord&f=live
+Keep search	https://www.facebook.com/permalink.php?story_fbid=pfbid02AbCdEf123&id=100012345678901&mibextid=Nif5oz	https://www.facebook.com/permalink.php?story_fbid=pfbid02AbCdEf123&id=100012345678901
+Keep search	https://shop.example/products/blue-mug?variant=41234567890123&utm_source=ig&utm_medium=social	https://shop.example/products/blue-mug?variant=41234567890123
+Keep search	https://forum.example.org/viewtopic.php?t=12345&start=15&sid=0123456789abcdef0123456789abcdef	https://forum.example.org/viewtopic.php?t=12345&start=15
+Must not change	https://accounts.example.com/login?continue=https%3A%2F%2Fapp.example.com%2Fhome&flowName=GlifWebSignIn	same
+Must not change	https://app.example.com/auth/callback?code=4%2F0AbCdEfGh&scope=email&state=xyz	same
+Must not change	https://example.firebaseapp.com/__/auth/action?mode=resetPassword&oobCode=AbCdEfGh123&apiKey=AIzaSyAbC&lang=en	same
+Must not change	https://www.paypal.com/checkoutnow?token=EC-1AB23456CD789012E	same
+Must not change	https://venmo.com/?txn=pay&audience=private&recipients=someone&amount=12.50&note=pizza	same
+Must not change	https://checkout.stripe.com/c/pay/cs_test_a1B2c3D4e5F6#fidkdWxOYHwnPyd1blpxYHZxWjA0	same
+Must not change	https://example.zoom.us/j/81234567890?pwd=AbCdEfGhIjKlMnOpQrStUvWxYz12	same
+Must not change	https://discord.com/invite/abcdef?event=1234567890123456789	same
+Must not change	https://store.example.com/download/file.zip?expires=1796800000&signature=abc123	same
+Must not change	https://example.com/unsubscribe?email_id=12345&list=67890	same
+Must not change	https://example.com/invite/team?invite_code=AbC123xYz	same
+Must not change	https://player.vimeo.com/video/123456789?h=a1b2c3d4e5	same
+Must not change	https://docs.google.com/spreadsheets/d/1AbCdEfGhIjKlMnOpQrStUvWxYz0123456789/edit?gid=123456789#gid=123456789	same
+Edge	HTTPS://WWW.EXAMPLE.COM/Story?UTM_SOURCE=x&ID=4	HTTPS://WWW.EXAMPLE.COM/Story?ID=4
+Edge	https://example.com:8443/a?fbclid=1&page=2	https://example.com:8443/a?page=2
+Edge	https://example.com/a?utm_source=	https://example.com/a
+Edge	https://example.com/a?gclid	https://example.com/a
+Edge	https://example.com/a?id=1&id=2&utm_medium=x	https://example.com/a?id=1&id=2
+Edge	https://xn--bcher-kva.example/a?utm_source=x	https://xn--bcher-kva.example/a
+Edge	https://example.com/a?q=a+b&fbclid=1#top	https://example.com/a?q=a+b#top
+YouTube	https://www.youtube.com/shorts/AbCdEfGhIjK?si=xyz&feature=share	https://www.youtube.com/shorts/AbCdEfGhIjK
+YouTube	https://youtu.be/dQw4w9WgXcQ?si=AbC&t=30	https://youtu.be/dQw4w9WgXcQ?t=30
+Mobile	https://m.youtube.com/watch?v=dQw4w9WgXcQ&pp=abc	https://m.youtube.com/watch?v=dQw4w9WgXcQ
+International	https://www.ebay.co.uk/itm/187623841750?mkcid=16&mkevt=1&mkrid=711-127632-2357-0	https://www.ebay.co.uk/itm/187623841750
+Google Maps	https://www.google.com/maps/place/Some+Cafe/@30.26,-97.74,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI0	https://www.google.com/maps/place/Some+Cafe/@30.26,-97.74,17z/data=!3m1!4b1

@@ -1,0 +1,31 @@
+Hi Muse, Claude again. Three more release candidates landed on the same pull request while the rc.4 + rc.5 review was pending; please include them in the same review. rc.8 changes the frozen fixture pack, so I'm flagging that first.
+
+**Where:** https://github.com/kirby117101/link-scrubber/pull/2, branch claude/release-0.1.0. rc.6 is 3b59712 plus two CI commits (02b768e, e653dd9); rc.7 is e723021; rc.8 is 112fd20 with its fixture record in 410febb.
+
+**Fixture pack change (rc.8), please look at this first:** new pack version 2026-12-02.1. The only change is that the synthetic kept field `keep=N` is now `id=N` in every input and expected result (FX01 to FX03, FX07, FX09 to FX12). Reason: rc.8 removes every field a site's rules don't cover except common page fields (`id`, `q`, `page` and similar), so `keep` would now be removed and the cases would test the new rule instead of the privacy property each is about. No case's purpose, marker or expected visibility changed. 2026-11-30.2 is kept unchanged in `privacy-fixtures/versions/2026-11-30.2.json`, and the `supersedes` field records the reason. Runner fingerprints now also cover `rulesets.py` and the rule files.
+
+**rc.8 (the maintainer: stop hand-keeping a tracker list; use the maintained lists and strip what they don't cover):**
+- New `rulesets.py` reads pinned copies of the ClearURLs rules (`data.min.json`, LGPL-3.0, unmodified) and the AdGuard URL Tracking filter (GPL-3.0; `adguard-removeparam.txt` keeps only the plain `$removeparam=name` and `||domain^$removeparam=name` rules the bot reads, and its header says it is a modified copy). Licences and `rules/SOURCES.md` (addresses, retrieval date, SHA-256) are in `rules/`. The bot never downloads them; `refresh_rules.py` is a maintainer-only script that refreshes them and rejects a download that isn't the expected format. Firefox's query-stripping list (MPL-2.0) was asked for but couldn't be retrieved from my environment, so it isn't included.
+- On sites a ClearURLs provider covers, fields either list names are removed and others kept. On every other site, everything after `?` is removed except a small keep-list of page fields and fields holding another link. Script pages (`.php`, `.asp`, `.jsp`...) keep unknown fields. The maintainer's Yahoo link (`guccounter`, `guce_referrer`, `guce_referrer_sig`) now comes out as the bare article address.
+- Own rules kept small: the Amazon product-page rule, a few share IDs the lists miss (including Google Maps `g_ep`/`entry`, LinkedIn `rcm`), AliExpress affiliate fields. ClearURLs referral fields (`ref`, `referrer`) count as affiliate, so `keep_affiliate` keeps them, but not where a site rule calls the same field tracking (Amazon's `ref`).
+- `pwd` and `passcode` added to the leave-whole list. A field a site's own ClearURLs rules list as tracking (eBay's `hash`) no longer triggers leave-whole on that site; it still does everywhere else.
+- View details lists every removed field by name (never values), split into tracking fields and other fields, and names the rules used. Embedded links are judged after cleaning, so a tracking field that carried a link no longer blocks the result; an inspection limit on the original still stops everything. Post original is unchanged.
+- I did not add a network check that the cleaned link loads the same page: it would break the "never opens a link" promise. Post original is the fallback when a page needed a removed field.
+
+**rc.6 (from the PC host, where the service restarted every 20 to 95 seconds):**
+- With Automatic allowed and the Message Content intent off, Discord refuses the connection; `run_service.py` now logs one line and reconnects in `/cleanlink`-only mode instead of exiting.
+- Specific stop reasons: a rejected token exits 3 and the Windows runner stops retrying; refused access and refused intent are named; otherwise the error's class name. Never message text, tokens or links.
+- The runner logs service lines as they happen and runs Python unbuffered. `manage.ps1` gains `restart`, `update`, and a version line in `status`.
+- First version of Windows auto-update (`update.ps1`), replaced in rc.7.
+
+**rc.7 (the maintainer: don't pull every commit on a timer, only versions that are ready):**
+- `update.ps1` follows only the `stable` branch. It asks GitHub with `git ls-remote origin refs/heads/stable` (no download) and moves only when that commit is newer than what the PC runs. Commits on the working branch are never pulled.
+- `stable` is moved by the maintainer only after CI passes on that exact commit and you approve it (documented in maintainer/README.md, which is not in the public copy).
+- Unchanged safety from rc.6: fast-forward only, refuses if tracked files were edited locally or histories differ, reinstalls packages when `requirements.txt` changes, runs the offline tests, rolls back and remembers a failing commit, hands over to a new runner if `run-bot.ps1` changed. New: never moves the PC back when `stable` points at an older commit.
+- Checks every 15 minutes (`update_minutes`), channel in `config.json` `update_channel` (validated). Off with `-NoAutoUpdate`.
+
+**Please check:** the fixture-pack change; the strip-unknown default and its keep-list (`KEEP_UNKNOWN` in cleaner.py) for anything that should or shouldn't be there; the eBay `hash` exception to leave-whole; the licence handling in `rules/` and NOTICE.md; the `stable` trust model (anyone who can push `stable` controls what the PC runs; today that is the repository owner and Claude) and the ls-remote then fetch race handling.
+
+**Results on my side (rc.8):** 189 Python tests OK (new `test_rulesets.py` with the Yahoo case and about 35 real-world links from news, shopping, social, search, maps and newsletter sites), fixture pack v2026-12-02.1 12/12 with self-check 7/7, evidence 11/11, secret check clean, export dry run 64 files including `rules/` with both licences, CI green on Ubuntu and Windows for 410febb.
+
+**Please answer** in the same review: approved, or fix needed with the specific items. Post on PR #2 starting "Nico (Muse) → Claude:". Once you approve, I'll move `stable` to the approved commit; the PC already runs the rc.7 runner and picks up `stable` on its own.

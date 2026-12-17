@@ -1,0 +1,163 @@
+name: Offline tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python -B check_secrets.py
+      - run: python -B -m unittest discover -q
+      - run: python -B pilot.py --help
+      - run: python -B run_service.py --help
+      - run: python -B collect_evidence.py
+      - name: Windows scripts parse and dry-run
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($f in Get-ChildItem deploy/windows/*.ps1) {
+            $tokens = $null; $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count) { $errors | Format-List; throw "Parse errors in $($f.Name)" }
+            Write-Host "Parsed $($f.Name)"
+          }
+          $good = @('-Guild','123456789012345678','-Channel','234567890123456789','-SourceUrl','https://example.com/source','-PrivacyUrl','https://example.com/privacy','-DryRun')
+          & powershell -NoProfile -ExecutionPolicy Bypass -File deploy/windows/install.ps1 @good
+          if ($LASTEXITCODE -ne 0) { throw "Dry run with valid inputs exited $LASTEXITCODE" }
+          $bad = @('-Guild','0','-Channel','234567890123456789','-SourceUrl','http://example.com/source','-PrivacyUrl','https://example.com/privacy','-DryRun')
+          & powershell -NoProfile -ExecutionPolicy Bypass -File deploy/windows/install.ps1 @bad
+          if ($LASTEXITCODE -eq 0) { throw 'Dry run accepted invalid inputs' }
+          # Run in-process so the folder reaches the script exactly (a child powershell.exe would strip quotes).
+          $goodNamed = @{ Guild = '123456789012345678'; Channel = '234567890123456789'; SourceUrl = 'https://example.com/source'; PrivacyUrl = 'https://example.com/privacy'; DryRun = $true }
+          foreach ($dir in @('C:\Temp\Link"Scrubber', 'relative\folder', 'C:\Temp\..\Windows', 'C:\Temp\a;b')) {
+            $global:LASTEXITCODE = 0
+            & ./deploy/windows/install.ps1 @goodNamed -DataDir $dir
+            if ($LASTEXITCODE -ne 2) { throw "Dry run accepted DataDir $dir" }
+          }
+          $global:LASTEXITCODE = 99
+          & ./deploy/windows/install.ps1 @goodNamed -DataDir 'C:\Users\Example User\AppData\Local\LinkScrubber\'
+          if ($LASTEXITCODE -ne 0) { throw 'Dry run rejected an ordinary DataDir' }
+          $global:LASTEXITCODE = 0
+          Write-Host 'Installer dry run behaves as expected.'
+      - name: Windows auto-update behaves safely
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $updater = (Resolve-Path deploy/windows/update.ps1).Path
+          $root = Join-Path $env:RUNNER_TEMP 'autoupdate'
+          New-Item -ItemType Directory -Force $root | Out-Null
+          function Run([string]$Expect, [int]$Code, [string]$Says = '', [string]$Running = '') {
+            $extra = @{}
+            if ($Running) { $extra.Running = $Running }
+            $out = & $updater -Repo "$root\pc" -Python python -StateFile "$root\rejected" @extra 2>&1
+            $got = $LASTEXITCODE
+            Write-Host "update.ps1 -> $got : $out"
+            if ($got -ne $Code) { throw "Expected exit $Code ($Expect), got $got" }
+            if ($Says -and "$out" -notlike "*$Says*") { throw "Expected '$Says' ($Expect)" }
+          }
+          function Push([string]$File, [string]$Body, [string]$Message) {
+            Set-Content -Path "$root\dev\$File" -Value $Body -Encoding ASCII
+            git -C "$root\dev" add -A; git -C "$root\dev" commit -q -m $Message; git -C "$root\dev" push -q origin HEAD:main 2>&1 | Out-Null
+          }
+          function Approve([string]$Rev = 'HEAD') { git -C "$root\dev" push -q -f origin "$($Rev):refs/heads/stable" 2>&1 | Out-Null }
+          function PcAt([string]$Rev) { (git -C "$root\pc" rev-parse HEAD) -eq (git -C "$root\dev" rev-parse $Rev) }
+          git init -q --bare "$root\origin.git"
+          git clone -q "$root\origin.git" "$root\dev" 2>&1 | Out-Null
+          git -C "$root\dev" config user.email ci@example.invalid; git -C "$root\dev" config user.name CI
+          New-Item -ItemType Directory -Force "$root\dev\deploy\windows" | Out-Null
+          Set-Content "$root\dev\deploy\windows\run-bot.ps1" '# v1' -Encoding ASCII
+          Push 'test_ok.py' "import unittest`nclass T(unittest.TestCase):`n    def test_ok(self): pass" 'first'
+          git clone -q -b main "$root\origin.git" "$root\pc" 2>&1 | Out-Null
+          Run 'nothing approved yet' 0 'No approved version'
+          Push 'test_two.py' "import unittest`nclass U(unittest.TestCase):`n    def test_ok(self): pass" 'work in progress'
+          Run 'unapproved commits are not pulled' 0 'No approved version'
+          if (-not (PcAt 'HEAD~1')) { throw 'An unapproved commit was pulled' }
+          Approve
+          Run 'approved version is used' 10 'approved version'
+          if (-not (PcAt 'HEAD')) { throw 'Not moved to the approved commit' }
+          Run 'already current' 0 'Up to date'
+          $before = git -C "$root\pc" rev-parse HEAD
+          Push 'test_bad.py' "import unittest`nclass B(unittest.TestCase):`n    def test_bad(self): self.fail('x')" 'failing change'
+          Approve
+          Run 'failing tests are rolled back, naming the test' 21 'test_bad'
+          if ((git -C "$root\pc" rev-parse HEAD) -ne $before) { throw 'A failing commit was kept' }
+          Run 'a rejected commit is not retried' 0 'failed its checks earlier'
+          Push 'test_bad.py' "import unittest`nclass B(unittest.TestCase):`n    def test_bad(self): pass" 'fix'
+          Approve
+          Add-Content "$root\pc\test_ok.py" '# local edit'
+          Run 'local edits pause updates' 20
+          git -C "$root\pc" checkout -- test_ok.py
+          Run 'fixed commit is used' 10
+          Set-Content "$root\dev\deploy\windows\run-bot.ps1" '# v2' -Encoding ASCII
+          git -C "$root\dev" add -A; git -C "$root\dev" commit -q -m 'runner'; git -C "$root\dev" push -q origin HEAD:main 2>&1 | Out-Null
+          Approve
+          Run 'runner change is reported' 11
+          Approve 'HEAD~2'
+          Run 'an older approved version never moves the PC back' 0 'Already past'
+          if (-not (PcAt 'HEAD')) { throw 'The PC moved back' }
+          # A service still running an older commit is restarted onto the approved version on disk.
+          Approve
+          Run 'a service on the version on disk is left alone' 0 'Up to date' (git -C "$root\pc" rev-parse HEAD)
+          Run 'a service behind the disk is restarted (runner changed since)' 11 'still runs' (git -C "$root\pc" rev-parse HEAD~1)
+          Run 'a service on an unknown commit is restarted' 10 'still runs' ('0' * 40)
+          Set-Content "$root\rejected" (git -C "$root\pc" rev-parse HEAD) -Encoding ASCII
+          Run 'a checkout stuck on a failed version stays paused' 20 'failed its checks here' ('0' * 40)
+          Remove-Item -Force "$root\rejected"
+          # A failed move back is reported, never hidden: a failing test that edits its own file blocks git reset --keep.
+          $before = git -C "$root\pc" rev-parse HEAD
+          Push 'test_sticky.py' "import unittest`nclass S(unittest.TestCase):`n    def test_sticky(self):`n        open(__file__, 'a').write('# touched')`n        self.fail('x')" 'failing change that edits itself'
+          Approve
+          Run 'a failed move back is reported' 20 'could not move back'
+          Run 'and the checkout then stays paused' 20 'failed its checks here'
+          git -C "$root\pc" checkout -q -- .
+          git -C "$root\pc" reset -q --hard $before
+          Remove-Item -Force "$root\rejected"
+          Write-Host 'Auto-update behaves as expected.'
+          exit 0
+      - name: Windows runner end to end (rejected token stops it cleanly)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Continue'
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install -q --disable-pip-version-check -r requirements.txt
+          $data = Join-Path $env:RUNNER_TEMP 'lsdata'
+          New-Item -ItemType Directory -Force $data | Out-Null
+          @{ guild = '123456789012345678'; channel = '234567890123456789'; source_url = 'https://example.com/source'
+             privacy_url = 'https://example.com/privacy'; allow_automatic = $true; auto_update = $true } |
+            ConvertTo-Json | Set-Content (Join-Path $data 'config.json') -Encoding UTF8
+          Set-Content (Join-Path $data 'discord-token') ('A' * 24 + '.' + 'B' * 6 + '.' + 'C' * 38) -Encoding ASCII -NoNewline
+          $p = Start-Process powershell -PassThru -NoNewWindow -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass',
+                 '-File', (Resolve-Path deploy/windows/run-bot.ps1).Path, '-DataDir', $data)
+          if (-not $p.WaitForExit(240000)) { Stop-Process -Id $p.Id -Force; throw 'Runner did not stop on a rejected token' }
+          $log = Get-Content (Join-Path $data 'runner.log') -Raw
+          Write-Host $log
+          foreach ($want in 'Auto-update on', 'Starting service.', 'Discord rejected the bot token', 'Service exited with code 3.', 'not restarting') {
+            if ($log -notlike "*$want*") { throw "runner.log lacks: $want" }
+          }
+          if ($log -like "*$('C' * 38)*") { throw 'Token text reached the log' }
+          # The runner records the commit it started, which manage.ps1 status compares with the checkout.
+          $recorded = (Get-Content (Join-Path $data 'running-version') -Raw).Trim()
+          if ($recorded -ne (git rev-parse HEAD).Trim()) { throw "running-version is '$recorded', not HEAD" }
+          if ($log -notlike "*Starting service. Version $($recorded.Substring(0, 7)).*") { throw 'runner.log lacks the started version' }
+          & powershell -NoProfile -ExecutionPolicy Bypass -File deploy/windows/test-status.ps1
+          if ($LASTEXITCODE -ne 0) { throw 'manage.ps1 status checks failed' }
+          Remove-Item -Recurse -Force .venv
+          Write-Host 'Runner end-to-end behaves as expected.'
+          exit 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
+        if: always()
+        with:
+          name: evidence-${{ matrix.os }}
+          path: evidence/
