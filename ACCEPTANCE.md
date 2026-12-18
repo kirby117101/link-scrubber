@@ -15,7 +15,7 @@ Before you start:
 - **Markers.** Every test link carries a unique fake marker (for example `FAKE-LIVE-PUB-1201`) so step 4 can prove nothing was kept.
 
 1. **Public link.** The operator runs `/cleanlink https://example.org/live-public?utm_source=FAKE-LIVE-PUB-1201&id=1`. Expected: a private "Posted the cleaned link." receipt, and one ordinary bot post reading exactly `Cleaned link: <https://example.org/live-public?id=1>` with no embed, ping, command header or reply context. The second account sees that post and nothing on it reveals the marker.
-2. **Private link.** `/cleanlink url:https://example.org/live-private?utm_source=FAKE-LIVE-PRIV-1201&id=2 private:true`. Expected: only the operator sees the cleaned link; the second account sees nothing new.
+2. **Private link.** `/cleanlink link:https://example.org/live-private?utm_source=FAKE-LIVE-PRIV-1201&id=2 private:true`. Expected: only the operator sees the cleaned link; the second account sees nothing new.
 3. **Stays stopped.** (a) A manager runs `/linkpolicy off`, then step 1 is repeated with a new marker: expected a private "Link cleaning is off" notice and no channel post. (b) Stop the bot (`.\manage.ps1 stop`, or close the foreground window). All three must hold: no runner or service process remains; the second account sees the bot Offline; a further `/cleanlink` gets Discord's own "did not respond" error and no channel post appears for 2 minutes.
 4. **Log check.** Search `runner.log` (or the foreground window's output) and any host log for `FAKE-LIVE-`. Expected: no hits.
 

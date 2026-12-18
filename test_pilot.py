@@ -49,7 +49,7 @@ class PilotTests(OfflineClientTestCase):
         msg = message()
         await client.on_message(msg)
         msg.reply.assert_awaited_once_with("Cleaned link: <https://example.com/>", mention_author=False, suppress_embeds=True,
-                                       allowed_mentions=ANY, nonce=str(msg.id))
+                                       allowed_mentions=ANY, nonce=str(msg.id), view=ANY)
         self.assertEqual(msg.reply.await_args.kwargs['allowed_mentions'].to_dict(),
                          __import__('discord').AllowedMentions.none().to_dict())
         msg.delete.assert_not_called()
@@ -82,7 +82,7 @@ class PilotTests(OfflineClientTestCase):
     async def test_refused_reply_falls_back_to_a_plain_message(self):
         msg, log = await self.run_automatic(reply_error=self.forbidden())
         msg.channel.send.assert_awaited_once_with("Cleaned link: <https://example.com/>", suppress_embeds=True,
-                                                  allowed_mentions=ANY, nonce=str(msg.id))
+                                                  allowed_mentions=ANY, nonce=str(msg.id), view=ANY)
         self.assertEqual(msg.channel.send.await_args.kwargs['allowed_mentions'].to_dict(),
                          __import__('discord').AllowedMentions.none().to_dict())
         self.assertIn('Read Message History', log)
@@ -148,7 +148,7 @@ class PilotTests(OfflineClientTestCase):
             if channel_id == 2:
                 interaction.channel.send.assert_awaited_once()
                 public_args, public_flags = interaction.channel.send.await_args
-                self.assertEqual(public_args[0], 'Cleaned link: <https://example.com/?id=1>')
+                self.assertEqual(public_args[0], 'Cleaned link from <@5>: <https://example.com/?id=1>')
                 self.assertTrue(public_flags['suppress_embeds'])
                 self.assertNotIn('reference', public_flags)
             else:
@@ -160,12 +160,16 @@ class PilotTests(OfflineClientTestCase):
         cmd = client._connection._command_tree.get_command("cleanlink", guild=__import__("discord").Object(id=1))
         long_ebay = ('https://www.ebay.com/itm/187623841750?_skw=starter+bushings&itmmeta=01M9CFPZHZXPB80PPH0YNK4HZY'
                      '&hash=item2baf409fd6:g:dSoAAeSwt~pq~d0n&itmprp=enc%3AAQALAAAA0CHN%3ABlBMULL524_LaA')
-        for pasted in (f'<{long_ebay}>', f'look: {long_ebay}.', f'[listing]({long_ebay})', f'||{long_ebay}||'):
+        clean = '<https://www.ebay.com/itm/187623841750>'
+        # The sharer's own words go out with the clean link, credited to them; their <...> is kept as it is.
+        for pasted, posted in ((f'<{long_ebay}>', clean), (f'look: {long_ebay}.', f'look: {clean}.'),
+                               (f'[listing]({long_ebay})', f'[listing]({clean})'), (f'||{long_ebay}||', f'||{clean}||')):
             with self.subTest(pasted=pasted[:20]):
                 interaction = fake_interaction(channel=2)
                 await cmd.callback(interaction, pasted)
                 public_args, _ = interaction.channel.send.await_args
-                self.assertEqual(public_args[0], 'Cleaned link: <https://www.ebay.com/itm/187623841750>')
+                self.assertEqual(public_args[0], f'Cleaned link from <@5>: {posted}')
+                self.assertNotIn('itmmeta', public_args[0])
 
     async def test_slash_asks_for_one_link_at_a_time_and_explains_short_links(self):
         client = self.make_client(1, 2)
@@ -217,7 +221,7 @@ class AutomaticReplaceTests(OfflineClientTestCase):
         kwargs = msg.channel.send.await_args.kwargs
         self.assertEqual(kwargs['allowed_mentions'].to_dict(), __import__('discord').AllowedMentions.none().to_dict())
         self.assertEqual(kwargs['nonce'], str(msg.id))
-        self.assertEqual([b.label for b in kwargs['view'].children], ['Details'])
+        self.assertEqual([b.label for b in kwargs['view'].children], ['Details', 'Delete'])
         self.assertNotIn('reference', kwargs)
         msg.delete.assert_awaited_once()
         msg.reply.assert_not_called()
@@ -339,7 +343,7 @@ class AutomaticReplaceTests(OfflineClientTestCase):
         await button.callback(other)
         text = other.response.send_message.await_args.args[0]
         self.assertNotIn('gclid', text)
-        self.assertIn('Only the person who posted it', text)
+        self.assertIn('Only the person who shared it', text)
 
     async def test_button_goes_when_the_details_expire(self):
         msg = replaceable()
@@ -348,7 +352,8 @@ class AutomaticReplaceTests(OfflineClientTestCase):
         posted = view.message
         view.expire()
         await __import__('asyncio').sleep(0)
-        posted.edit.assert_awaited_once_with(view=None)
+        posted.edit.assert_awaited_once()
+        self.assertEqual([b.label for b in posted.edit.await_args.kwargs['view'].children], ['Delete'])
         self.assertEqual(view.pairs, [])
 
 
@@ -404,7 +409,7 @@ class TrackingCorpusTests(OfflineClientTestCase):
                     self.assertTrue(flags['suppress_embeds'])
                     self.assertNotIn('reference', flags)
                     self.assertNotIn(url, ack_args[0])
-                    self.assertEqual(args[0].splitlines()[0], f"Cleaned link: <{expected}>")
+                    self.assertEqual(args[0].splitlines()[0], f"Cleaned link from <@5>: <{expected}>")
 
 class NestedURLTests(unittest.TestCase):
     def test_wrapped_tracking_is_detected_without_mutation(self):
@@ -569,6 +574,57 @@ class ShareConfirmationTests(OfflineClientTestCase):
             else:
                 interaction.channel.send.assert_awaited_once()
                 args, kwargs = interaction.channel.send.await_args
-                self.assertEqual(args[0], "Cleaned link: <https://example.org/#code=fake>")
+                self.assertEqual(args[0], "Cleaned link from <@5>: <https://example.org/#code=fake>")
                 self.assertTrue(kwargs["suppress_embeds"])
                 self.assertNotIn('reference', kwargs)
+
+
+class DeleteButtonTests(unittest.IsolatedAsyncioTestCase):
+    """The sharer, or someone who can manage messages, can delete the bot's post credited to them, at any time."""
+
+    def press(self, user, owner=5, manage=False, author=1000):
+        import discord
+        from pilot import DeleteLink
+        message = O(author=O(id=author), delete=AsyncMock())
+        it = O(user=O(id=user), permissions=discord.Permissions(manage_messages=manage), message=message,
+               client=O(user=O(id=1000)), response=O(defer=AsyncMock(), send_message=AsyncMock()),
+               guild_id=1, channel_id=2)
+        return DeleteLink(owner), it, message
+
+    async def test_the_sharer_can_delete_their_post(self):
+        item, it, message = self.press(user=5)
+        await item.callback(it)
+        message.delete.assert_awaited_once()
+        it.response.send_message.assert_not_awaited()
+
+    async def test_someone_else_cannot(self):
+        item, it, message = self.press(user=6)
+        await item.callback(it)
+        message.delete.assert_not_awaited()
+        self.assertIn('Only the person this link is credited to', it.response.send_message.await_args.args[0])
+
+    async def test_a_moderator_can(self):
+        item, it, message = self.press(user=6, manage=True)
+        await item.callback(it)
+        message.delete.assert_awaited_once()
+
+    async def test_only_the_bots_own_posts(self):
+        item, it, message = self.press(user=5, author=42)
+        await item.callback(it)
+        message.delete.assert_not_awaited()
+
+    async def test_the_button_id_names_the_sharer_and_survives_a_restart(self):
+        import re
+        from pilot import DeleteLink, delete_button
+        button = delete_button(5)
+        self.assertEqual(button.custom_id, 'linkscrubber:delete:5')
+        self.assertTrue(re.fullmatch(DeleteLink.__discord_ui_compiled_template__, button.custom_id))
+        restored = await DeleteLink.from_custom_id(None, None, re.fullmatch(
+            DeleteLink.__discord_ui_compiled_template__, button.custom_id))
+        self.assertEqual(restored.owner_id, 5)
+
+    async def test_registered_on_the_client(self):
+        from pilot import DeleteLink, create_client
+        client = create_client(1, 2)
+        self.assertIn(DeleteLink, client._connection._view_store._dynamic_items.values())
+        client.runtime.store.close()

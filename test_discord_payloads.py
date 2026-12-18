@@ -56,7 +56,7 @@ class DiscordPayloadTests(OfflineClientTestCase):
                     },
                     'data': {'id': '100000000000000099', 'name': 'cleanlink', 'type': 1,
                              'guild_id': str(GUILD), 'options': [
-                                 {'name': 'url', 'type': 3, 'value': url}]},
+                                 {'name': 'link', 'type': 3, 'value': url}]},
                 })
                 send = AsyncMock(return_value={'interaction': {'id': interaction_id}})
                 edit = AsyncMock(return_value=message_data(8000 + i, private=True))
@@ -95,10 +95,10 @@ class DiscordPayloadTests(OfflineClientTestCase):
                     self.assertTrue(private_data['content'].startswith(prefix))
                 else:
                     client.http.request.assert_awaited_once()
-                    edit.assert_awaited_once()
+                    edit.assert_not_awaited()  # No "Posted the cleaned link" note: the private ack is deleted.
                     self.assertEqual(len(public_requests), 1)
                     public = public_requests[0]
-                    self.assertEqual(public['content'].splitlines()[0], f'Cleaned link: <{expected}>')
+                    self.assertRegex(public['content'].splitlines()[0], rf'^Cleaned link from <@\d+>: <{__import__("re").escape(expected)}>$')
                     self.assertEqual(public['flags'], 4)
                     self.assertEqual(public['allowed_mentions']['parse'], [])
                     self.assertNotIn('message_reference', public)
@@ -107,4 +107,4 @@ class DiscordPayloadTests(OfflineClientTestCase):
                     self.assertNotIn(url, public['content'])
                     self.assertNotIn(url, private_data['content'])
                     self.assertNotIn('components', private_data)
-                    self.assertEqual(public['components'][0]['components'][0]['label'], 'View details')
+                    self.assertEqual([c['label'] for c in public['components'][0]['components']], ['Details', 'Delete'])

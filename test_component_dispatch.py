@@ -68,7 +68,7 @@ class ComponentDispatchTests(OfflineClientTestCase):
     async def slash(self, url, private=False):
         event = self.event(2)
         event['data'] = {'id': '50001', 'name': 'cleanlink', 'type': 1, 'guild_id': str(GUILD),
-                         'options': [{'name': 'url', 'type': 3, 'value': url}, {'name': 'private', 'type': 5, 'value': private}]}
+                         'options': [{'name': 'link', 'type': 3, 'value': url}, {'name': 'private', 'type': 5, 'value': private}]}
         interaction = discord.Interaction(state=self.state, data=event)
         public_before = len(self.public_events)
         await self.state._command_tree._call(interaction)
@@ -126,7 +126,7 @@ class ComponentDispatchTests(OfflineClientTestCase):
         self.assertNotIn('https://', self.events[-1]['data']['content'])
         public = self.public_events[-1]
         self.assert_safe(public, False)
-        self.assertEqual(public['content'], 'Cleaned link: <https://example.org/p>')
+        self.assertEqual(public['content'], f'Cleaned link from <@{OWNER}>: <https://example.org/p>')
         count = len(self.events)
         public_count = len(self.public_events)
         await self.click(confirmation_message, confirm_id)
@@ -139,7 +139,7 @@ class ComponentDispatchTests(OfflineClientTestCase):
 
     async def test_details_other_viewer_never_receives_original_fields(self):
         message_id, public = await self.slash('https://example.org/p?utm_source=PRIVATE_MARKER')
-        details_id = self.control(public, 'View details')
+        details_id = self.control(public, 'Details')
         await self.click(message_id, details_id, user_id=OWNER + 1)
         other = self.events[-1]['data']
         self.assert_safe(other, True)
@@ -147,9 +147,8 @@ class ComponentDispatchTests(OfflineClientTestCase):
         self.assertNotIn('utm_source', other['content'])
         await self.click(message_id, details_id)
         self.assertIn('PRIVATE_MARKER', self.events[-1]['data']['content'])
-        await self.click(message_id, self.control(public, 'More information'), user_id=OWNER + 1)
-        self.assertIn('Who sees the result', self.events[-1]['data']['content'])
-        self.assert_safe(self.events[-1]['data'], True)
+        # The public post carries only Details and Delete; /linkinfo has the longer explanation.
+        self.assertEqual([c['label'] for row in public['components'] for c in row['components']], ['Details', 'Delete'])
 
     async def test_stale_and_uncertain_components_cannot_post_again(self):
         for failure in (None, DeliveryFailure(), DeliveryFailure(True)):

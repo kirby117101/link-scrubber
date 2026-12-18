@@ -26,6 +26,7 @@ def interaction(channel=None, **overrides):
     values = dict(id=90001, guild_id=GUILD, channel_id=CHANNEL, channel=channel,
                   app_permissions=discord.Permissions(view_channel=True, send_messages=True),
                   response=O(send_message=AsyncMock()), edit_original_response=AsyncMock(),
+                  delete_original_response=AsyncMock(),
                   data={'url': 'https://example.org/?utm_source=' + PRIVATE_MARKER})
     values.update(overrides)
     return O(**values)
@@ -80,10 +81,9 @@ class PlainPublicationTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('view', options)
         self.assertNotIn('https://', args[0])
         self.assertEqual(options['allowed_mentions'].to_dict()['parse'], [])
-        receipt = event.edit_original_response.await_args.kwargs
-        self.assertIn(sent.jump_url, receipt['content'])
-        self.assertIsNone(receipt['view'])
-        self.assertEqual(receipt['embeds'], [])
+        # The public post speaks for itself: the private "preparing" note is removed, not turned into a receipt.
+        event.edit_original_response.assert_not_awaited()
+        event.delete_original_response.assert_awaited_once()
 
     async def test_private_result_never_calls_channel_send_or_edits_receipt(self):
         event = interaction()
@@ -186,11 +186,11 @@ class PlainPublicationTests(unittest.IsolatedAsyncioTestCase):
     async def test_failed_success_receipt_does_not_reclassify_or_repeat_publication(self):
         event = interaction()
         sent = event.channel.send.return_value
-        event.edit_original_response.side_effect = TimeoutError(PRIVATE_MARKER)
+        event.delete_original_response.side_effect = TimeoutError(PRIVATE_MARKER)
         result = await respond(event, PAYLOAD, ephemeral=False)
         self.assertIs(result, sent)
         event.channel.send.assert_awaited_once()
-        event.edit_original_response.assert_awaited_once()
+        event.delete_original_response.assert_awaited_once()
 
     async def test_reference_injection_cannot_create_a_public_reply(self):
         event = interaction()
@@ -219,7 +219,7 @@ class PlainPublicationTests(unittest.IsolatedAsyncioTestCase):
         marker = async_context.set(original)
         try:
             await respond(event, PAYLOAD, ephemeral=False)
-            self.assertEqual(len(observed), 2)
+            self.assertEqual(len(observed), 1)  # The acknowledgement; on success it is deleted, not edited.
             self.assertTrue(all(isinstance(adapter, OneAttemptAdapter) for adapter in observed))
             self.assertIs(async_context.get(), original)
         finally:

@@ -16,7 +16,7 @@ class OfflineClientTestCase(unittest.IsolatedAsyncioTestCase):
 def interaction(user=5, guild=1, channel=2, manager=False):
     destination = O(id=channel, guild=O(id=guild), send=AsyncMock(return_value=O(
         id=900, jump_url=f'https://discord.com/channels/{guild}/{channel}/900')))
-    return O(user=O(id=user), guild_id=guild, channel_id=channel, channel=destination,
+    return O(user=O(id=user, mention=f'<@{user}>'), guild_id=guild, channel_id=channel, channel=destination,
              permissions=discord.Permissions(manage_guild=manager),
              app_permissions=discord.Permissions(view_channel=True, send_messages=True),
              response=O(send_message=AsyncMock()), edit_original_response=AsyncMock())

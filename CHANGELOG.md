@@ -2,6 +2,19 @@
 
 Dates are in US Central time (America/Chicago).
 
+## 0.1.0-rc.15 (2026-12-18)
+
+Less clutter in Manual, and every post is credited.
+
+- `/cleanlink` posts one message, "Cleaned link from @name: ...", with any words the sharer wrote
+  around the link. The private "Posted the cleaned link" note is gone.
+- Every post the bot makes for someone has a **Delete** button. The sharer, or anyone who can manage
+  messages there, can remove it at any time, even after a restart. Automatic posts and replies too.
+- The Manual mode is called Manual (it was Slash) everywhere people read it.
+- `/linkpolicy` works again after Off without naming a channel: it uses the channel you type it in.
+  `/linkpolicy` and `/linkstatus` replies are plainer.
+- Privacy fixture pack v2026-12-18.1 (credited post, no receipt).
+
 ## 0.1.0-rc.14 (2026-12-17)
 
 One hosted bot for both modes, explained honestly.

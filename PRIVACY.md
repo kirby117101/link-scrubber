@@ -35,8 +35,10 @@ or when the message has files, a sticker or a poll, or any link in it holds a si
 signed or access field, a shared-file key or a gift code, the bot replies with the cleaned links instead and
 deletes nothing. If its own post fails, the original is left in place. A small **Details** button on the
 replacement shows anyone a private note on what the bot did; only the poster also sees their original
-link, kept in memory for at most 15 minutes, after which the button is removed. The bot keeps nothing
-from other messages.
+link, kept in memory for at most 15 minutes, after which the button is removed. A **Delete** button
+stays on every post the bot makes for someone: the person it is credited to (or anyone who can manage
+messages there) can remove it at any time. The button only carries that person's Discord ID, which the
+post's mention shows anyway; nothing is stored for it. The bot keeps nothing from other messages.
 
 **Post original.** When a link can't be cleaned, the submitter can choose **Post original** and confirm;
 the bot then posts the link exactly as submitted. It never does this on its own, and never for

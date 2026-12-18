@@ -1,16 +1,17 @@
 # Link-scrubber
 
-A Discord bot that reposts a shared link with its tracking tags removed. A member runs
-`/cleanlink`, and the channel gets one ordinary bot post with the clean link; the original link and
-the explanation stay private to that member. In Automatic mode the bot replaces a post that holds
-tracking links with the same text and clean links, credited to the poster, and deletes the original.
+A Discord bot that reposts a shared link with its tracking tags removed, credited to the person who
+shared it. A member runs `/cleanlink` with a link (and a message, if they like), and the channel gets
+one post with their name and the clean link. In Automatic mode the bot does the same by itself: it
+replaces a post that holds tracking links with the same text and clean links, and deletes the original.
+Either way the sharer can press **Delete** on the bot's post at any time.
 
 ```
-/cleanlink url:https://example.org/story?utm_source=newsletter&fbclid=abc&id=7
-→ Cleaned link: <https://example.org/story?id=7>
+/cleanlink link:look at this https://example.org/story?utm_source=newsletter&fbclid=abc&id=7
+→ Cleaned link from @you: look at this <https://example.org/story?id=7>      [Details] [Delete]
 ```
 
-**Status: release candidate 0.1.0-rc.14.** Offline tests and the privacy fixture pack pass, and the
+**Status: release candidate 0.1.0-rc.15.** Offline tests and the privacy fixture pack pass, and the
 maintainer has used both modes live in a test server. See [Release status](#release-status).
 
 ## A note from the maintainer
@@ -55,9 +56,10 @@ maintainer has used both modes live in a test server. See [Release status](#rele
 
 | | Manual | Automatic |
 |---|---|---|
-| You do | `/cleanlink url:<link>` | Post a link in the chosen channel |
+| You do | `/cleanlink link:<your message and link>` | Post a link in the chosen channel |
 | The bot looks at | Only the link you hand it | New messages in the Automatic channel |
-| Result | Clean link posted, or shown only to you with `private:true` | Your message reposted with clean links and your name; your post deleted |
+| Result | Your message and the clean link posted with your name, or shown only to you with `private:true` | Your message reposted with clean links and your name; your post deleted |
+| Undo | **Delete** on the bot's post (you, or anyone who can manage messages) | Same |
 | Permissions | View Channel, Send Messages | Also Manage Messages, Embed Links, Read Message History |
 | Effort | Type a command each time | Nothing: just post |
 
@@ -155,7 +157,7 @@ fields after `#`, the one-destination suggestion and the inspection limit.
 
 | Command | Who | What it does |
 |---|---|---|
-| `/cleanlink url:<link> [private:true]` | members | Cleans the link and posts it, or shows it only to you with `private:true` |
+| `/cleanlink link:<link> [private:true]` | members | Cleans the link and posts it with your name and any message you wrote around it, or shows it only to you with `private:true` |
 | `/linkinfo` | members | Explains what the bot sees and keeps |
 | `/linksource` | members | Links this instance's source code and privacy notice (hosted instances) |
 | `/linkstatus` | members | Shows the server's current mode and channel |
@@ -217,7 +219,7 @@ email address. CI runs it on every push.
 | Gate | State |
 |---|---|
 | Offline test suite and 20-case tracker table | Passing |
-| Privacy fixture pack v2026-12-02.1 (12 cases, runner self-check 7/7) | Passing; v2026-11-30.2 and v2026-12-02.1 (kept field renamed for rc.8) independently reviewed |
+| Privacy fixture pack v2026-12-18.1 (12 cases, runner self-check 7/7) | Passing; v2026-11-30.2 and v2026-12-02.1 independently reviewed; v2026-12-18.1 (credited Manual posts, no receipt) reviewed with this change |
 | Live use in the maintainer's test server | `/cleanlink` and Automatic reposting checked on rc.12 (2026-12-17); the full two-account checklist in [ACCEPTANCE.md](ACCEPTANCE.md) is still open |
 | Always-on local host (Windows PC) | Running the hosted bot with automatic approved updates since rc.11 |
 | Cloud hosting | Optional, later; scripts in [deploy/](deploy/) |

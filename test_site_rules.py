@@ -128,7 +128,7 @@ class CommandTests(OfflineClientTestCase):
         it = fake_interaction()
         await self.command(client).callback(it, AMAZON_SHARE)
         it.channel.send.assert_awaited_once()
-        self.assertEqual(it.channel.send.await_args.args[0], f'Cleaned link: <{AMAZON_CLEAN}>')
+        self.assertEqual(it.channel.send.await_args.args[0], f'Cleaned link from <@5>: <{AMAZON_CLEAN}>')
 
     async def test_link_with_no_query_is_called_already_clean(self):
         client = self.make_client(1, 2)
@@ -144,7 +144,7 @@ class CommandTests(OfflineClientTestCase):
         await self.command(client).callback(it, 'https://www.yahoo.com/news/a-124437908.html?guccounter=1'
                                                 '&guce_referrer=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8&guce_referrer_sig=AQAAAKx')
         it.channel.send.assert_awaited_once()
-        self.assertEqual(it.channel.send.await_args.args[0], 'Cleaned link: <https://www.yahoo.com/news/a-124437908.html>')
+        self.assertEqual(it.channel.send.await_args.args[0], 'Cleaned link from <@5>: <https://www.yahoo.com/news/a-124437908.html>')
 
     async def test_nothing_to_remove_offers_post_original(self):
         client = self.make_client(1, 2)
@@ -173,9 +173,8 @@ class CommandTests(OfflineClientTestCase):
             await confirm.callback(it)
             if posts:
                 it.channel.send.assert_awaited_once()
-                self.assertEqual(it.channel.send.await_args.args[0], f'Link: <{url}>')
-                receipt = it.edit_original_response.await_args.kwargs['content']
-                self.assertTrue(receipt.startswith('Posted the link unchanged.'))
+                self.assertEqual(it.channel.send.await_args.args[0], f'Link from <@5> (left unchanged): <{url}>')
+                it.edit_original_response.assert_not_awaited()  # No private "posted" note.
             else:
                 it.channel.send.assert_not_awaited()
 

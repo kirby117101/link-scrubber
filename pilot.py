@@ -310,11 +310,14 @@ class ShareConfirmation(ScopedView):
                 return
             self.status = 'sending'  # Consume before I/O under the settings lock.
             try:
+                mention = getattr(interaction.user, 'mention', None) or 'someone'
+                view = delete_only_view(self.owner_id)
                 if self.original:
-                    await respond(interaction, f'Link: <{self.cleaned}>', ephemeral=False,
-                                  receipt='Posted the link unchanged.')
+                    await respond(interaction, f'Link from {mention} (left unchanged): <{self.cleaned}>',
+                                  ephemeral=False, view=view)
                 else:
-                    await respond(interaction, f'Cleaned link: <{self.cleaned}>', ephemeral=False)
+                    await respond(interaction, f'Cleaned link from {mention}: <{self.cleaned}>',
+                                  ephemeral=False, view=view)
                 self.status = 'sent'
             except DeliveryFailure as error:
                 self.status = 'failed' if error.definite else 'uncertain'
@@ -417,6 +420,61 @@ class OriginalShareDetails(LinkDetails):
                 view=self.confirmation)
 
 
+# Every public post the bot makes for someone carries a Delete button. Its ID names the person the post is
+# credited to, so it keeps working after the 15-minute Details button is gone and after a restart, with
+# nothing stored. The sharer can delete it, and so can anyone allowed to manage messages in that channel.
+DELETE_ID = 'linkscrubber:delete:{}'
+DELETE_REFUSED = ('Only the person this link is credited to can delete it, or someone who can manage '
+                  'messages here.')
+
+
+def delete_button(owner_id):
+    # The live view's copy does nothing itself; DeleteLink (registered on the client) answers every press.
+    return discord.ui.Button(label='Delete', style=discord.ButtonStyle.secondary,
+                             custom_id=DELETE_ID.format(int(owner_id or 0)))
+
+
+def delete_only_view(owner_id):
+    view = discord.ui.View(timeout=1)  # Not kept: DeleteLink handles presses from the message itself.
+    view.add_item(delete_button(owner_id))
+    return view
+
+
+class DeleteLink(discord.ui.DynamicItem[discord.ui.Button], template=r'linkscrubber:delete:(?P<owner>[0-9]{1,20})'):
+    def __init__(self, owner_id):
+        super().__init__(delete_button(owner_id))
+        self.owner_id = owner_id
+
+    @classmethod
+    async def from_custom_id(cls, interaction, item, match):
+        return cls(int(match['owner']))
+
+    async def callback(self, interaction):
+        user = getattr(getattr(interaction, 'user', None), 'id', None)
+        permissions = getattr(interaction, 'permissions', None)
+        message = getattr(interaction, 'message', None)
+        me = getattr(getattr(interaction, 'client', None), 'user', None)
+        ours = message is not None and me is not None and getattr(message.author, 'id', None) == me.id
+        allowed_to = (self.owner_id != 0 and user == self.owner_id) or getattr(permissions, 'manage_messages', False) is True
+        if not ours or not allowed_to:
+            await private_notice(interaction, DELETE_REFUSED)
+            return
+        try:
+            await interaction.response.defer()
+            await message.delete()
+        except Exception:
+            pass  # Already gone, or Discord refused: the post stays and nothing is retried.
+
+
+def credited(author_mention, text, pairs):
+    """The public post: 'Cleaned link from @name:' and the sharer's text with each tracking link swapped for its
+    clean form in <...> (no preview card). None when it would not fit in one Discord message."""
+    swapped = replace_links(text, dict(pairs), wrap=True)
+    noun = 'link' if len({cleaned for _, cleaned in pairs}) == 1 else 'links'
+    body = f'Cleaned {noun} from {author_mention}:' + ('\n' if '\n' in swapped else ' ') + swapped
+    return body if len(body) <= MAX_MESSAGE else None
+
+
 # Automatic mode replaces a post that holds tracking links: the bot posts the same text with the links cleaned,
 # credited to the poster, then deletes the original, so only the clean link stays in the chat. When it can't
 # (no Manage Messages, attachments it would have to re-upload, a sticker or poll, or text too long), it falls
@@ -451,11 +509,7 @@ def replacement_text(message, pairs):
         return None
     # Each cleaned link goes in <...> so Discord shows no preview card under the repost (the poster's own
     # <...> is kept as it is); links the bot did not change are left exactly as posted.
-    text = replace_links(message.content, dict(pairs), wrap=True)
-    noun = 'link' if len({cleaned for _, cleaned in pairs}) == 1 else 'links'
-    credit = f'Cleaned {noun} from {message.author.mention}:'
-    body = credit + ('\n' if '\n' in text else ' ') + text
-    return body if len(body) <= MAX_MESSAGE else None
+    return credited(message.author.mention, message.content, pairs)
 
 
 def holds_access(url):
@@ -521,7 +575,8 @@ async def reply_with_links(message, cleaned_links, runtime, guild_id, channel_id
         content = f'Cleaned link: <{cleaned_links[0]}>'
     else:
         content = 'Cleaned links:\n' + '\n'.join(f'<{c}>' for c in cleaned_links)
-    options = dict(suppress_embeds=True, allowed_mentions=discord.AllowedMentions.none(), nonce=str(message.id))
+    options = dict(suppress_embeds=True, allowed_mentions=discord.AllowedMentions.none(), nonce=str(message.id),
+                   view=delete_only_view(getattr(message.author, 'id', None)))
     try:
         await message.reply(content, mention_author=False, **options)
         return
@@ -548,6 +603,8 @@ async def reply_with_links(message, cleaned_links, runtime, guild_id, channel_id
                           f'a cleaned link may not have been delivered ({type(error).__name__}); not retried.')
 
 
+MANUAL_NOTE = ('Link-scrubber removed tracking from this link before posting it, so tracking fields and long '
+               'addresses don\'t fill the chat. Nothing was opened.')
 AUTOMATIC_NOTE = ('Link-scrubber replaced the post with the same text and cleaned links, so tracking fields '
                   'and long addresses don\'t fill the chat. Nothing was opened. Server managers set this with '
                   '/linkpolicy.')
@@ -557,9 +614,11 @@ class AutomaticDetails(ScopedView):
     """One small button under a replacement post. Anyone can press it and gets a private answer; only the poster
     sees their original link. The original stays in memory for at most 15 minutes, then the button is removed."""
 
-    def __init__(self, pairs, owner_id, guild, channel, runtime, revision, keep_affiliate):
+    def __init__(self, pairs, owner_id, guild, channel, runtime, revision, keep_affiliate, note=None):
         self.pairs, self.keep_affiliate, self.message = list(pairs), keep_affiliate, None
+        self.note = note or AUTOMATIC_NOTE
         super().__init__(owner_id, guild, channel, runtime, revision, DETAIL_SECONDS)
+        self.add_item(delete_button(owner_id))
 
     def expire(self):
         if self.expired:
@@ -569,7 +628,7 @@ class AutomaticDetails(ScopedView):
         super().expire()
         if message is not None:
             try:
-                asyncio.get_running_loop().create_task(_drop_buttons(message))
+                asyncio.get_running_loop().create_task(_drop_buttons(message, self.owner_id))
             except RuntimeError:
                 pass  # Shutting down with no event loop: the button then answers that it expired.
 
@@ -584,13 +643,14 @@ class AutomaticDetails(ScopedView):
             parts = [details_text(url, cleaned, True, self.keep_affiliate) for url, cleaned in self.pairs[:2]]
             text = '\n\n'.join(parts) + '\n\nIf a cleaned link doesn\'t work, copy your original from here.'
         else:
-            text = AUTOMATIC_NOTE + ' Only the person who posted it can see the original link.'
+            text = self.note + ' Only the person who shared it can see the original link.'
         await respond(interaction, text[:1900] if len(text) > 1900 else text)
 
 
-async def _drop_buttons(message):
+async def _drop_buttons(message, owner_id=None):
+    # Details is gone after 15 minutes; Delete stays.
     try:
-        await message.edit(view=None)
+        await message.edit(view=delete_only_view(owner_id) if owner_id else None)
     except Exception:
         pass  # Already deleted, or no longer allowed: the expired button then answers that it expired.
 
@@ -644,9 +704,11 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
     client = PilotClient(intents=intents, max_messages=None, allowed_mentions=discord.AllowedMentions.none())
     client.runtime, client.owns_store = runtime, owns_store
     tree = app_commands.CommandTree(client)
+    client.add_dynamic_items(DeleteLink)
 
     @tree.command(name='cleanlink', description='Remove tracking from a link. The clean link is posted for everyone unless you pick private.')
-    @app_commands.describe(url='The link to clean (one web address).',
+    @app_commands.rename(url='link')
+    @app_commands.describe(url='The link to clean. You can write a message around it too.',
                            private='True: only you see the result.')
     async def cleanlink(interaction: discord.Interaction, url: str, private: bool = False):
         if not enabled(interaction.guild_id):
@@ -661,6 +723,7 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
             if len(found) > 1:
                 await private_notice(interaction, 'Paste one link at a time; this text has more than one.')
                 return
+            text = url.strip()  # What the sharer wrote around the link; posted with it, credited to them.
             url = found[0] if found else url.strip()
             if len(url) > MAX_INPUT or parse_web_url(url) is None:
                 await private_notice(interaction, 'Paste one full HTTP(S) URL (maximum 4000 characters).')
@@ -703,6 +766,13 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
                 sensitive = has_access_fields(cleaned, allow_nyt_gift=True)
                 ephemeral = private or policy.private_preview or sensitive
                 result = f'Cleaned link: <{payload}>'
+                if not ephemeral:
+                    mention = getattr(getattr(interaction, 'user', None), 'mention', None) or 'someone'
+                    result = credited(mention, text if found else url, [(url, cleaned)])
+                    if result is None:
+                        await private_notice(interaction, 'That message is too long to post with the cleaned link. '
+                                             'Shorten it and try again.')
+                        return
                 if sensitive:
                     result += '\nThis link may grant access. Review the exact URL before choosing Share to channel.'
                 elif policy.private_preview:
@@ -714,9 +784,17 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
                 result += '\nUse **Post original** to share it unchanged anyway.'
             view_type = (ShareReadyDetails if payload and ephemeral and owner_id is not None
                          else OriginalShareDetails if offer_original else LinkDetails)
-            view = view_type(url, payload or '', owner_id, interaction.guild_id, interaction.channel_id, runtime, policy.revision)
+            if payload and not ephemeral:
+                # Public post: Details (the sharer sees their original for 15 minutes) and Delete.
+                view = AutomaticDetails([(url, payload)], owner_id, interaction.guild_id, interaction.channel_id,
+                                        runtime, policy.revision, policy.keep_affiliate, note=MANUAL_NOTE)
+            else:
+                view = view_type(url, payload or '', owner_id, interaction.guild_id, interaction.channel_id,
+                                 runtime, policy.revision)
             try:
-                await respond(interaction, result, ephemeral=ephemeral, view=view)
+                posted = await respond(interaction, result, ephemeral=ephemeral, view=view)
+                if payload and not ephemeral:
+                    view.message = posted
             except Exception:
                 view.expire()
 

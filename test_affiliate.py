@@ -158,11 +158,11 @@ class CommandTests(OfflineClientTestCase):
         cleanlink = command(client, 'cleanlink')
         it = interaction()
         await cleanlink.callback(it, PRODUCT)
-        self.assertEqual(it.channel.send.await_args.args[0], f'Cleaned link: <{PRODUCT_CLEAN}>')
+        self.assertEqual(it.channel.send.await_args.args[0], f'Cleaned link from <@5>: <{PRODUCT_CLEAN}>')
         client.runtime.store.configure(1, 'slash', [2], False, True)
         it = interaction()
         await cleanlink.callback(it, PRODUCT)
-        self.assertEqual(it.channel.send.await_args.args[0], f'Cleaned link: <{PRODUCT_KEPT}>')
+        self.assertEqual(it.channel.send.await_args.args[0], f'Cleaned link from <@5>: <{PRODUCT_KEPT}>')
 
     async def test_linkstatus_shows_the_setting(self):
         client = self.make_client(1, 2)

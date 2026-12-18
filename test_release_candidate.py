@@ -127,7 +127,7 @@ class TransactionTests(OfflineClientTestCase):
         self.assertTrue(first.response.send_message.await_args.kwargs['ephemeral'])
         self.assertNotIn('DEMO', first.response.send_message.await_args.args[0])
         first.channel.send.assert_awaited_once()
-        self.assertEqual(first.channel.send.await_args.args[0], 'Cleaned link: <https://example.org/p#code=DEMO>')
+        self.assertEqual(first.channel.send.await_args.args[0], 'Cleaned link from <@5>: <https://example.org/p#code=DEMO>')
         self.assertNotIn('reference', first.channel.send.await_args.kwargs)
         self.assertTrue(second.response.send_message.await_args.kwargs['ephemeral'])
         second.channel.send.assert_not_awaited()

@@ -57,7 +57,7 @@ class OpenServers(OfflineClientTestCase):
         member = interaction(guild=STRANGER, channel=STRANGER_CHANNEL)
         with patch('pilot.respond', new_callable=AsyncMock) as respond:
             await global_command(client, 'cleanlink').callback(member, 'https://example.org/?utm_source=x', False)
-        self.assertIn('Cleaned link: <https://example.org/>', respond.await_args.args[1])
+        self.assertIn('Cleaned link from <@5>: <https://example.org/>', respond.await_args.args[1])
 
     async def test_a_non_manager_cannot_turn_it_on(self):
         client = self.open_client()

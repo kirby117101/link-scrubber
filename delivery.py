@@ -91,7 +91,15 @@ async def _private_receipt(interaction, content):
             async_context.reset(marker)
 
 
-async def respond(interaction, content, *, ephemeral=True, receipt='Posted the cleaned link.', **kwargs):
+async def _remove_private_note(interaction):
+    """After a public post went out, the private acknowledgement has nothing left to say: delete it."""
+    try:
+        await interaction.delete_original_response()
+    except Exception:
+        pass  # Only the person who ran the command could see it; they can dismiss it.
+
+
+async def respond(interaction, content, *, ephemeral=True, receipt=None, **kwargs):
     """Public results are normal bot messages, never public interaction responses.
 
     Callers retain responsibility for current policy and final payload validation.
@@ -126,6 +134,9 @@ async def respond(interaction, content, *, ephemeral=True, receipt='Posted the c
         await _private_receipt(interaction, PUBLIC_FAILED if failure.definite else PUBLIC_UNCERTAIN)
         raise failure from None
 
+    if receipt is None:
+        await _remove_private_note(interaction)  # The public post speaks for itself.
+        return message
     try:
         receipt += ' ' + message.jump_url
     except (AttributeError, TypeError):

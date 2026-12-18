@@ -44,7 +44,7 @@ FINGERPRINTED = ('cleaner.py', 'rulesets.py', 'policy.py', 'delivery.py', 'pilot
                  'deploy/link-scrubber.service')
 TIMEOUT = 600
 MIN_TESTS = 101            # tests in 0.1.0-rc.1; the suite only grows
-MIN_FIXTURE_CASES = 12     # privacy fixture pack v2026-12-02.1
+MIN_FIXTURE_CASES = 12     # privacy fixture pack v2026-12-18.1
 MIN_SELF_CHECKS = 7
 MIN_PINS = 11              # entries in requirements.txt that apply on Python 3.14
 

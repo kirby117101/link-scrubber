@@ -163,7 +163,7 @@ class SDKComponentReviewTests(unittest.IsolatedAsyncioTestCase):
         try:
             command = interaction(1000, 2, {
                 'id': '1001', 'name': 'cleanlink', 'type': 1, 'guild_id': str(guild_id),
-                'options': [{'name': 'url', 'type': 3, 'value': original},
+                'options': [{'name': 'link', 'type': 3, 'value': original},
                             {'name': 'private', 'type': 5, 'value': True}],
             })
             await state._command_tree._call(command)
@@ -191,10 +191,12 @@ class SDKComponentReviewTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(public['flags'], 4)
             self.assertEqual(public['allowed_mentions']['parse'], [])
             self.assertFalse(public['allowed_mentions'].get('replied_user', False))
-            self.assertEqual(public['content'], f'Cleaned link: <{cleaned}>')
+            self.assertRegex(public['content'], rf'^Cleaned link from <@\d+>: <{__import__("re").escape(cleaned)}>$')
             self.assertNotIn(original, public['content'])
             self.assertNotIn('PRIVATE-STRIPPED-MARKER', public['content'])
-            self.assertFalse(public.get('components', []))
+            # Only the Delete button, tied to the person the post is credited to.
+            self.assertEqual([c['custom_id'] for row in public['components'] for c in row['components']],
+                             [f'linkscrubber:delete:{public["content"].split("<@")[1].split(">")[0]}'])
             self.assertNotIn('message_reference', public)
             self.assertNotIn('interaction_metadata', public)
             self.assertNotIn('interaction', public)

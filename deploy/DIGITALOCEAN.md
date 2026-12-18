@@ -68,7 +68,7 @@ a file you commit, or a command line.
 ## 4. Check it works
 
 1. In the approved channel run `/linkstatus`, then
-   `/cleanlink url:https://example.org/page?utm_source=demo&keep=1`.
+   `/cleanlink link:https://example.org/page?utm_source=demo&keep=1`.
 2. Expect one ordinary bot post reading `Cleaned link: <https://example.org/page?keep=1>`, and a
    private receipt only you can see.
 3. `sudo reboot`, wait a minute, and run `/linkstatus` again. It should answer without you logging in.
