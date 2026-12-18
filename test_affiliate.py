@@ -112,7 +112,7 @@ class CommandTests(OfflineClientTestCase):
         it = interaction(manager=True)
         await cmd.callback(it, 'slash', channel, None, True)
         self.assertTrue(client.runtime.store.get(1).keep_affiliate)
-        self.assertIn('affiliate tags: kept', it.response.send_message.await_args.args[0])
+        self.assertIn('Affiliate tags: kept', it.response.send_message.await_args.args[0])
         await cmd.callback(interaction(manager=True), 'slash', channel)  # Omitted: unchanged.
         self.assertTrue(client.runtime.store.get(1).keep_affiliate)
         await cmd.callback(interaction(manager=True), 'slash', channel, None, False)
@@ -120,6 +120,38 @@ class CommandTests(OfflineClientTestCase):
         denied = interaction()
         await cmd.callback(denied, 'slash', channel, None, True)
         self.assertFalse(client.runtime.store.get(1).keep_affiliate)
+
+    async def test_turning_back_on_after_off_without_naming_a_channel(self):
+        # Live bug: Off, then /linkpolicy mode:Manual with no channel gave "could not be changed safely".
+        client = self.make_client(1, 2)
+        cmd = command(client, 'linkpolicy')
+        await cmd.callback(interaction(manager=True), 'off')
+        self.assertEqual(client.runtime.store.get(1).mode, 'off')
+        it = interaction(manager=True, channel=7)
+        it.channel.type = discord.ChannelType.text
+        await cmd.callback(it, 'slash')
+        policy = client.runtime.store.get(1)
+        self.assertEqual((policy.mode, policy.channels), ('slash', (7,)))
+        self.assertIn('Server policy saved: Manual', it.response.send_message.await_args.args[0])
+
+    async def test_no_usable_channel_asks_for_one_and_changes_nothing(self):
+        client = self.make_client(1, 2)
+        cmd = command(client, 'linkpolicy')
+        await cmd.callback(interaction(manager=True), 'off')
+        it = interaction(manager=True)  # The test channel has no type: not a usable text channel.
+        await cmd.callback(it, 'slash')
+        self.assertEqual(client.runtime.store.get(1).mode, 'off')
+        self.assertIn('Pick a channel', it.response.send_message.await_args.args[0])
+
+    async def test_linkstatus_names_no_single_site_and_says_how_to_turn_on(self):
+        client = self.make_client(1, 2)
+        await command(client, 'linkpolicy').callback(interaction(manager=True), 'off')
+        it = interaction()
+        await command(client, 'linkstatus').callback(it)
+        text = it.response.send_message.await_args.args[0]
+        self.assertNotIn('NYT', text)
+        self.assertIn('Mode: Off', text)
+        self.assertIn('/linkpolicy mode:Manual', text)
 
     async def test_cleanlink_follows_the_server_setting(self):
         client = self.make_client(1, 2)

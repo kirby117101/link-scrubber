@@ -736,8 +736,8 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
     @tree.command(name='linkpolicy', description='Manage Server: turn the bot Off, Manual (/cleanlink) or Automatic for one channel')
     @app_commands.default_permissions(manage_guild=True)
     @app_commands.choices(mode=[app_commands.Choice(name=MODE_LABELS[n], value=n) for n in ('off', 'slash', 'automatic')])
-    @app_commands.describe(channel='Approved text channel; required when enabling. Replaces the previous channel.',
-                           private_preview='Require private previews including NYT gifts. Omit to keep the current setting.',
+    @app_commands.describe(channel='The channel to use. Leave it out to use the channel you are typing in.',
+                           private_preview='Show cleaned links only to the person who asked. Omit to keep the current setting.',
                            keep_affiliate='Keep affiliate and referral tags (off removes them). Omit to keep the current setting.')
     async def linkpolicy(interaction: discord.Interaction, mode: str,
                          channel: discord.TextChannel = None, private_preview: bool = None,
@@ -755,9 +755,21 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
                 private_preview = existing.private_preview if existing else False
             if keep_affiliate is None:
                 keep_affiliate = existing.keep_affiliate if existing else False
+            if mode != 'off' and channel is None:
+                # No channel picked: use the one the command was typed in, if it's a normal text channel here.
+                here = getattr(interaction, 'channel', None)
+                if (getattr(here, 'type', None) == discord.ChannelType.text
+                        and getattr(getattr(here, 'guild', None), 'id', None) == interaction.guild_id):
+                    channel = here
+                else:
+                    await private_notice(interaction, 'Pick a channel for the bot: run /linkpolicy again and fill in '
+                                         '"channel" (for example channel:#links). No settings changed.')
+                    return
             channels = () if mode == 'off' else (channel.id,)
             if mode != 'off' and (channel.guild.id != interaction.guild_id or channel.type != discord.ChannelType.text):
-                raise ValueError('Wrong channel')
+                await private_notice(interaction, 'That channel can\'t be used. Pick a normal text channel in this server. '
+                                     'No settings changed.')
+                return
             if mode == 'automatic' and any(not runtime.can_listen(interaction.guild_id, c) for c in channels):
                 await private_notice(interaction, 'Automatic is unavailable here. The bot\'s operator must first start it with always-on allowed (--allow-automatic) and turn on the Message Content intent; then choose Automatic again.')
                 return
@@ -766,11 +778,13 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
         except Exception:
             await private_notice(interaction, 'Settings could not be changed safely. Check /linkstatus; no diagnostic details are displayed.')
             return
-        await private_notice(interaction, f'Server policy saved: {MODE_LABELS.get(policy.mode, policy.mode)}; approved channels: '
-                             f'{", ".join(f"<#{c}>" for c in policy.channels) or "none"}; '
-                             f'private previews: {policy.private_preview}; '
-                             f'affiliate tags: {"kept" if policy.keep_affiliate else "removed"}; revision {policy.revision}. '
-                             'Old buttons are invalid. Off stops app processing, not Discord event delivery.'
+        await private_notice(interaction, f'Server policy saved: {MODE_LABELS.get(policy.mode, policy.mode)}. '
+                             f'Channel: {", ".join(f"<#{c}>" for c in policy.channels) or "none"}. '
+                             f'Results only visible to the person who asked: {"yes" if policy.private_preview else "no"}. '
+                             f'Affiliate tags: {"kept" if policy.keep_affiliate else "removed"}. '
+                             'Buttons on older results stop working.'
+                             + (' The bot now ignores this server; Discord still sends it messages it can see.'
+                                if policy.mode == 'off' and runtime.reads_messages else '')
                              + automatic_permission_note(policy.mode, channel))
 
     @tree.command(name='linkstatus', description='Show this server\'s current visibility and approved channel policy')
@@ -779,12 +793,14 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
         if policy is None:
             await private_notice(interaction, 'No readable policy: processing is disabled.')
             return
-        await private_notice(interaction, f'Mode: {MODE_LABELS.get(policy.mode, policy.mode)}. Approved channels: '
-                             f'{", ".join(f"<#{c}>" for c in policy.channels) or "none"}. '
-                             f'Private previews: {policy.private_preview}. '
-                             f'Affiliate tags: {"kept" if policy.keep_affiliate else "removed"}. Revision: {policy.revision}. '
-                             'Ordinary cleaned links and recognized NYT gifts are public by default unless private previews or private:true apply. '
-                             'Automatic additionally requires an operator-enabled listener. See /linkinfo.')
+        await private_notice(interaction, f'Mode: {MODE_LABELS.get(policy.mode, policy.mode)}. '
+                             f'Channel: {", ".join(f"<#{c}>" for c in policy.channels) or "none"}. '
+                             f'Results only visible to the person who asked: {"yes" if policy.private_preview else "no"}. '
+                             f'Affiliate tags: {"kept" if policy.keep_affiliate else "removed"}. '
+                             'Cleaned links are posted for everyone unless that setting is on or someone uses private:True. '
+                             + ('To turn it on: /linkpolicy mode:Manual (uses the channel you type it in). '
+                                if policy.mode == 'off' else '')
+                             + 'More: /linkinfo.')
 
     @tree.error
     async def command_error(interaction, error):
