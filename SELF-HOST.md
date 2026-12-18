@@ -194,6 +194,7 @@ every test and the privacy fixture pack and writes a report to `evidence/`.
 | What you see | What to do |
 |---|---|
 | `/cleanlink` doesn't appear | Re-invite with the link above. It needs the `applications.commands` scope. Then restart the bot |
+| Automatic replies under posts instead of replacing them | The bot lacks Manage Messages in that channel (runner.log says so). Opening the Manual invite again resets its role and removes it: use the Automatic invite, or allow Manage Messages for the bot on that channel |
 | "This server is not enabled" | Add the server with `-EnableGuild` / `--enable-guild`, or use `-OpenServers` |
 | "Link cleaning is off or this channel is not approved" | A manager runs `/linkpolicy mode:Manual channel:#this-channel` |
 | Automatic replies instead of reposting | Check `runner.log` (Windows) or `journalctl`: the "Automatic:" line says why |

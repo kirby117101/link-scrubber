@@ -38,8 +38,21 @@ maintainer has used both modes live in a test server. See [Release status](#rele
      the bot cleans tracking links by itself as they're posted. Adds Manage Messages (to replace the post),
      Embed Links and Read Message History. Manual works here too.
 
+   The **Add App** button on the bot's Discord profile gives the same permissions as the Automatic link.
+
    After inviting, a member with Manage Server turns it on for one channel:
    `/linkpolicy mode:Manual channel:#links` (or `mode:Automatic`). Until then the bot does nothing.
+   If you leave out `channel`, it uses the channel you type the command in.
+
+   **Permissions, in practice:**
+   - The invite gives the bot's own role (named Link-scrubber) those permissions in every channel it can see.
+   - **Private channels:** add the bot to the channel (Edit Channel → Permissions → Add members or roles).
+     For Automatic, also allow Manage Messages there.
+   - **Opening an invite link again resets the bot's role** to that link's permissions. Approving the
+     Manual link after the Automatic one quietly removes Manage Messages, and Automatic then replies
+     under posts instead of replacing them. To switch from Manual to Automatic, open the Automatic link.
+     Allowing Manage Messages on the channel itself (as above) is not affected by a re-invite.
+   - After `/linkpolicy mode:Automatic`, the reply says if a permission is missing in that channel.
 
    **Good to know:** the hosted bot offers Automatic, so Discord sends it new messages from every channel
    it can see in your server, even if you only use Manual. It drops them without looking unless the
@@ -122,7 +135,7 @@ How a link is cleaned:
   `cjevent`, `awc`, `sscid`, `ranMID` and similar) and the ClearURLs referral fields (`ref`, `referrer`).
   Some review and deal sites fund free content this way, so a server manager can keep them with
   `/linkpolicy keep_affiliate:True`.
-- **View details** lists, privately, every field that was removed (names only, never values), split into
+- **Details** (on a post, for 15 minutes) and **View details** (on a private result) list, privately, every field that was removed (names only, never values), split into
   tracking fields and other fields, and which rules decided.
 - **Gift links:** an official HTTPS New York Times gift link keeps its `unlocked_article_code` and can
   be posted publicly. WSJ (`st`), Washington Post (`pwapi_token`) and Atlantic (`gift`) gift links,
@@ -220,7 +233,7 @@ email address. CI runs it on every push.
 |---|---|
 | Offline test suite and 20-case tracker table | Passing |
 | Privacy fixture pack v2026-12-18.1 (12 cases, runner self-check 7/7) | Passing; v2026-11-30.2 and v2026-12-02.1 independently reviewed; v2026-12-18.1 (credited Manual posts, no receipt) reviewed with this change |
-| Live use in the maintainer's test server | `/cleanlink` and Automatic reposting checked on rc.12 (2026-12-17); the full two-account checklist in [ACCEPTANCE.md](ACCEPTANCE.md) is still open |
+| Live use in the maintainer's test server | Automatic reposting checked on rc.12 (2026-12-17); credited `/cleanlink` posts with Delete checked on rc.15 (2026-12-18); the full two-account checklist in [ACCEPTANCE.md](ACCEPTANCE.md) is still open |
 | Always-on local host (Windows PC) | Running the hosted bot with automatic approved updates since rc.11 |
 | Cloud hosting | Optional, later; scripts in [deploy/](deploy/) |
 

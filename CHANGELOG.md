@@ -14,6 +14,8 @@ Less clutter in Manual, and every post is credited.
 - `/linkpolicy` works again after Off without naming a channel: it uses the channel you type it in.
   `/linkpolicy` and `/linkstatus` replies are plainer.
 - Privacy fixture pack v2026-12-18.1 (credited post, no receipt).
+- Docs: what the invite permissions do in practice, including that opening an invite again resets the
+  bot's role (the Manual link removes Manage Messages). The hosted app is add-to-server only.
 
 ## 0.1.0-rc.14 (2026-12-17)
 

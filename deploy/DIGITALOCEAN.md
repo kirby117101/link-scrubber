@@ -69,8 +69,8 @@ a file you commit, or a command line.
 
 1. In the approved channel run `/linkstatus`, then
    `/cleanlink link:https://example.org/page?utm_source=demo&keep=1`.
-2. Expect one ordinary bot post reading `Cleaned link: <https://example.org/page?keep=1>`, and a
-   private receipt only you can see.
+2. Expect one bot post reading `Cleaned link from @you: <https://example.org/page>` with **Details** and
+   **Delete** buttons, and nothing private left behind.
 3. `sudo reboot`, wait a minute, and run `/linkstatus` again. It should answer without you logging in.
 4. Copy the evidence record to your PC and keep it with the release:
    `scp root@203.0.113.10:/opt/link-scrubber/evidence/*.md .`
