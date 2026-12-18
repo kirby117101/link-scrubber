@@ -7,7 +7,7 @@ to these terms. If you run your own copy, the code's licence (AGPL-3.0, see
 
 ## What the bot does
 
-Link-scrubber removes tracking tags from shared links. In Slash mode a member runs
+Link-scrubber removes tracking tags from shared links. In Manual mode a member runs
 `/cleanlink` and the bot posts the cleaned link. In Automatic mode, in a channel a
 server manager picks, the bot reposts a message with its links cleaned and deletes the
 original. [WHAT-THE-BOT-SEES.md](WHAT-THE-BOT-SEES.md) explains exactly what the bot

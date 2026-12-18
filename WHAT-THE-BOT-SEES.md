@@ -5,19 +5,19 @@ The short answer depends on how you use it, and it's written out honestly below.
 
 ## The short version
 
-- **Slash** (`/cleanlink`): you hand the bot one link. The bot looks at that link and nothing else.
+- **Manual** (`/cleanlink`): you hand the bot one link. The bot looks at that link and nothing else.
 - **Automatic**: Discord sends the bot new messages, and the bot looks for links in the channel you
   set to Automatic. If a link has tracking, the bot reposts your message with clean links and deletes
   yours.
 - **The hosted bot** (the one the maintainer runs) offers both. Because of how Discord works (below),
   that means Discord sends it new messages from **every channel it can see in your server**, even if
-  your server only uses Slash. The bot drops each of those on the spot without looking at the text.
+  your server only uses Manual. The bot drops each of those on the spot without looking at the text.
   Nothing is written down.
 - If you'd rather not rely on "the bot drops it", you have two easy options: let the bot see only your
-  links channel, or run your own Slash-only copy, where Discord itself sends it no messages at all.
+  links channel, or run your own Manual-only copy, where Discord itself sends it no messages at all.
   Both are explained below.
 
-## Why can't the bot be "Slash only" in my server and "Automatic" in another?
+## Why can't the bot be "Manual only" in my server and "Automatic" in another?
 
 Because Discord decides this **per bot, not per server**.
 
@@ -27,11 +27,11 @@ one switch and one request for the whole bot, covering every server it's in. Dis
 "send this bot messages from server A but not server B".
 
 So when the hosted bot offers Automatic to anyone, it has to ask for messages everywhere. The choice
-you make with `/linkpolicy` (Off, Slash or Automatic) is then enforced by the bot's own code: messages
+you make with `/linkpolicy` (Off, Manual or Automatic) is then enforced by the bot's own code: messages
 from a channel that isn't set to Automatic are thrown away before the bot looks at them.
 
 The only way to have **Discord itself** guarantee a bot gets no messages is a bot that never asks for
-them. That's what a Slash-only copy is. The maintainer runs one hosted bot rather than two because
+them. That's what a Manual-only copy is. The maintainer runs one hosted bot rather than two because
 keeping two bots running on a home PC is a lot of extra work; if you want the Discord-guaranteed kind,
 [run your own](SELF-HOST.md). It's free.
 
@@ -71,7 +71,7 @@ tests). Message text and links are never saved anywhere.
 
 Only in one way: **one more party gets a copy**, the person running the bot. Everything else is the same
 as using Discord normally. For a group of friends that's usually fine. For a server that cares a lot
-about privacy, Slash with limited channels, or your own copy, keeps that extra party out.
+about privacy, Manual with limited channels, or your own copy, keeps that extra party out.
 
 This isn't special to Link-scrubber: every bot that reacts to ordinary messages (moderation bots,
 levelling bots, many music bots) works the same way. The difference here is that you can read exactly
@@ -81,10 +81,10 @@ what this one does.
 
 | How you use it | Does Discord send the bot your messages? | Who you trust |
 |---|---|---|
-| Hosted bot, Slash, bot can see every channel | Yes, from every channel; dropped unread | The maintainer and the code |
-| Hosted bot, Slash, bot can see only `#links` | Only from `#links`; dropped unread | The maintainer and the code, for one channel |
+| Hosted bot, Manual, bot can see every channel | Yes, from every channel; dropped unread | The maintainer and the code |
+| Hosted bot, Manual, bot can see only `#links` | Only from `#links`; dropped unread | The maintainer and the code, for one channel |
 | Hosted bot, Automatic in `#links` | Yes, from channels it can see; only `#links` is checked | The maintainer and the code |
-| Your own copy, Slash only | **No.** Discord withholds them | Only yourself |
+| Your own copy, Manual only | **No.** Discord withholds them | Only yourself |
 | Your own copy, Automatic | Yes, to your own computer | Only yourself |
 
 ## Letting the hosted bot see only one channel (View Channel)
@@ -102,7 +102,7 @@ only channel the bot needs to see.
 
 ## For the curious: the technical detail
 
-- **Gateway intents:** a Slash-only copy connects with only the `guilds` intent. With Automatic allowed it
+- **Gateway intents:** a Manual-only copy connects with only the `guilds` intent. With Automatic allowed it
   also requests `guild_messages` and the privileged `message_content` intent. See `create_client` in
   [`pilot.py`](pilot.py).
 - **The drop:** `on_message` in [`pilot.py`](pilot.py) returns before reading the message unless the
@@ -110,8 +110,8 @@ only channel the bot needs to see.
 - **Direct messages:** never processed, in any mode.
 - **Discord's rules:** once a bot is in 100 or more servers, Discord must approve its use of Message
   Content. If the hosted bot grows that far and isn't approved, Automatic on the hosted bot would end
-  and Slash would keep working.
-- **What `/linkinfo` says:** it tells members which kind of copy their server is using: "offers Slash only,
+  and Manual would keep working.
+- **What `/linkinfo` says:** it tells members which kind of copy their server is using: "offers Manual only,
   so Discord sends it no messages at all", or "offers Automatic, so Discord sends it new messages from
   every channel it can see".
 

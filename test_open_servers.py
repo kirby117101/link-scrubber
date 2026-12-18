@@ -53,7 +53,7 @@ class OpenServers(OfflineClientTestCase):
         channel = O(id=STRANGER_CHANNEL, guild=O(id=STRANGER), type=discord.ChannelType.text)
         with patch('pilot.private_notice', new_callable=AsyncMock) as notice:
             await global_command(client, 'linkpolicy').callback(manager, 'slash', channel, None, None)
-        self.assertIn('Server policy saved: slash', notice.await_args.args[1])
+        self.assertIn('Server policy saved: Manual', notice.await_args.args[1])
         member = interaction(guild=STRANGER, channel=STRANGER_CHANNEL)
         with patch('pilot.respond', new_callable=AsyncMock) as respond:
             await global_command(client, 'cleanlink').callback(member, 'https://example.org/?utm_source=x', False)

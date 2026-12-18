@@ -43,7 +43,7 @@ then, for a test with only your own accounts, any of your HTTPS pages will do; t
 matters once other people use your instance.
 
 **Always-on (optional):** add `-AllowAutomatic` to let server managers switch a channel to Automatic with
-`/linkpolicy mode:automatic channel:#name` (and back with `mode:slash`). First turn on **Message Content
+`/linkpolicy mode:Automatic channel:#name` (and back with `mode:Manual`). First turn on **Message Content
 Intent** for the bot in the Discord Developer Portal (Bot page), or Discord refuses the connection.
 Without the switch the bot stays in `/cleanlink`-only mode. To have Automatic replace a post that holds
 tracking links (repost the same text with clean links, credited to the poster, then delete the original),
@@ -117,6 +117,6 @@ In Discord, `/linkstatus` is the real check. Then try
 - **Automatic answers nothing, or replies instead of replacing:** it acts on any message with a link it
   can clean. The log says why once per channel (lines starting `Automatic:`): no Manage Messages means it
   replies instead of replacing the post; no Read Message History means a reply becomes a plain message; no
-  View Channel or Send Messages means it can't post at all. Fix those in the channel's permissions for the bot. `/linkpolicy mode:automatic` also warns.
+  View Channel or Send Messages means it can't post at all. Fix those in the channel's permissions for the bot. `/linkpolicy mode:Automatic` also warns.
 - **Token rejected:** if Discord rejects the token, the log says so and the runner stops instead of
   retrying. Run `set-token.ps1` with the current token, then `.\manage.ps1 start`.

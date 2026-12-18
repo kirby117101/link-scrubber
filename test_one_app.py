@@ -56,10 +56,13 @@ class PublicDocs(unittest.TestCase):
         self.assertEqual({p for _, p in invites}, {'3072', '93184'})
         self.assertEqual({c for c, _ in invites}, {APP_ID})
         self.assertIn('WHAT-THE-BOT-SEES.md', readme)
+        self.assertIn('There is only one bot. The two links below both add', readme)
+        self.assertIn('Invite for Manual', readme)
+        self.assertNotIn('Invite for Slash', readme)
 
     def test_handout_explains_where_messages_go(self):
         handout = self.read('WHAT-THE-BOT-SEES.md')
-        for topic in ('Slash', 'Automatic', 'per bot', 'View Channel', 'SELF-HOST.md', 'Nothing is written down'):
+        for topic in ('Manual', 'Automatic', 'per bot', 'View Channel', 'SELF-HOST.md', 'Nothing is written down'):
             self.assertIn(topic, handout)
         self.assertIn('WHAT-THE-BOT-SEES.md', self.read('SELF-HOST.md'))
         self.assertIn('WHAT-THE-BOT-SEES.md', self.read('PRIVACY.md'))

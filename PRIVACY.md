@@ -16,10 +16,10 @@ The same thing in plain words, with a step-by-step on limiting what the bot can 
 
 ## What the bot receives
 
-**Slash mode (the default).** When a member runs
+**Manual mode (the default).** When a member runs
 `/cleanlink`, Discord sends the bot the submitted URL and command options, plus the information
 Discord attaches to every command: the member's account and server IDs, roles and permissions, the
-server and channel, and interaction metadata. A copy of the bot that offers only Slash asks Discord
+server and channel, and interaction metadata. A copy of the bot that offers only Manual asks Discord
 for no message-reading intents, so it does not receive ordinary chat messages. **The hosted bot also
 offers Automatic**, and Discord grants message access per bot, not per server, so in every server it
 is in it receives new messages from the channels it can see, and drops those outside an Automatic
@@ -44,7 +44,7 @@ recognised sign-in links or Microsoft Safe Links.
 
 ## What the bot keeps
 
-- **Server settings, on disk:** for each enabled server, the mode (Off, Slash or Automatic), up to
+- **Server settings, on disk:** for each enabled server, the mode (Off, Manual or Automatic), up to
   ten approved channel IDs, whether private previews are required, whether affiliate tags are kept,
   and a revision number. Nothing
   about members or links is stored there.
@@ -77,7 +77,7 @@ the bot's explanation stay private to the member who ran the command. A member c
 
 ## Link previews and what the bot cannot prevent
 
-- **Slash mode:** the original link travels as a command option, not as a chat message, so Discord
+- **Manual mode:** the original link travels as a command option, not as a chat message, so Discord
   does not show a preview for it, and the bot's own post has previews switched off. Whether Discord's
   servers ever request a submitted command option in the background is Discord's behaviour, not the
   bot's. `ACCEPTANCE.md` describes an optional canary test that checks it on a link you control.
@@ -95,10 +95,10 @@ The in-app help ("More information" and `/linkinfo`) is written in plain words f
 the detail behind it.
 
 - **What Discord sends with a command:** the submitted URL and options, the member's account ID,
-  roles and permissions, the server and channel, and interaction metadata. A Slash-only bot requests
+  roles and permissions, the server and channel, and interaction metadata. A Manual-only bot requests
   no message intents (`guild_messages`, `message_content`). When the operator allows Automatic, the
   bot holds those intents for every server it may listen in (with open servers, every server it is
-  in), and Slash and Off then filter messages after Discord has delivered them. A server can narrow
+  in), and Manual and Off then filter messages after Discord has delivered them. A server can narrow
   delivery by denying the bot View Channel outside its approved channel.
 - **Pending items:** at most 128 buttons' worth of links are held at once; when that is full, the
   oldest pending item is dropped early (it reads as expired). Details last at most 15 minutes,

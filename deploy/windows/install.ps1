@@ -77,7 +77,7 @@ $TokenPath = Join-Path $DataDir 'discord-token'
 Write-Host "Checkout:  $Repo"
 Write-Host "Data:      $DataDir (settings database, token file, runner log)"
 Write-Host "Server:    $Guild   Channel: $Channel"
-Write-Host "Modes:     $(if ($AllowAutomatic) { 'Slash, and Automatic when a manager picks it (Message Content intent must be on)' } else { 'Slash only (rerun with -AllowAutomatic to allow Automatic)' })"
+Write-Host "Modes:     $(if ($AllowAutomatic) { 'Manual, and Automatic when a manager picks it (Message Content intent must be on)' } else { 'Manual only (rerun with -AllowAutomatic to allow Automatic)' })"
 Write-Host "Servers:   $(if ($OpenServers) { 'any server that invites the bot (each starts Off until a manager runs /linkpolicy)' } else { "this one$(if ($EnableGuild.Count) { " and $($EnableGuild.Count) more" })" })"
 Write-Host "Updates:   $(if ($NoAutoUpdate) { 'manual (-NoAutoUpdate)' } else { 'automatic: approved versions only (stable branch), tested, then restarted' })"
 Write-Host "Task:      $(if ($SkipTask) { 'not registered (-SkipTask)' } else { "'$TaskName' at sign-in for $env:USERNAME" })"
@@ -132,7 +132,7 @@ if (-not $SkipTask) {
     $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
     try {
         Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings `
-            -Principal $principal -Description 'Link-scrubber Discord bot (Slash mode). Manage with deploy\windows\manage.ps1.' -Force | Out-Null
+            -Principal $principal -Description 'Link-scrubber Discord bot (Manual mode). Manage with deploy\windows\manage.ps1.' -Force | Out-Null
     } catch {
         Fail "Task Scheduler refused the task ($($_.Exception.Message)). Rerun this once from PowerShell opened with 'Run as administrator'."
     }

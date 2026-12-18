@@ -135,7 +135,9 @@ def details_text(url, cleaned, include_original, keep_affiliate=False):
 
 READS_MESSAGES_NOTE = ('This copy of the bot offers Automatic, so Discord sends it new messages from every channel '
                        'it can see. It drops each one right away unless that channel is set to Automatic.')
-NO_MESSAGES_NOTE = 'This copy of the bot offers Slash only, so Discord sends it no messages at all.'
+# What people see for each stored mode. 'slash' stays the saved value so existing settings keep working.
+MODE_LABELS = {'off': 'Off', 'slash': 'Manual', 'automatic': 'Automatic'}
+NO_MESSAGES_NOTE = 'This copy of the bot offers Manual only, so Discord sends it no messages at all.'
 
 
 def deployment_information(has_links, reads_messages=False):
@@ -731,9 +733,9 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
             parts.append(f'Privacy policy: <{privacy_url}>')
         await respond(interaction, '\n'.join(parts) or 'This local pilot has no hosted source or privacy links configured.')
 
-    @tree.command(name='linkpolicy', description='Manage Guild: set Off, Slash or explicitly opt one named channel into Automatic')
+    @tree.command(name='linkpolicy', description='Manage Server: turn the bot Off, Manual (/cleanlink) or Automatic for one channel')
     @app_commands.default_permissions(manage_guild=True)
-    @app_commands.choices(mode=[app_commands.Choice(name=n, value=n) for n in ('off', 'slash', 'automatic')])
+    @app_commands.choices(mode=[app_commands.Choice(name=MODE_LABELS[n], value=n) for n in ('off', 'slash', 'automatic')])
     @app_commands.describe(channel='Approved text channel; required when enabling. Replaces the previous channel.',
                            private_preview='Require private previews including NYT gifts. Omit to keep the current setting.',
                            keep_affiliate='Keep affiliate and referral tags (off removes them). Omit to keep the current setting.')
@@ -764,7 +766,7 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
         except Exception:
             await private_notice(interaction, 'Settings could not be changed safely. Check /linkstatus; no diagnostic details are displayed.')
             return
-        await private_notice(interaction, f'Server policy saved: {policy.mode}; approved channels: '
+        await private_notice(interaction, f'Server policy saved: {MODE_LABELS.get(policy.mode, policy.mode)}; approved channels: '
                              f'{", ".join(f"<#{c}>" for c in policy.channels) or "none"}; '
                              f'private previews: {policy.private_preview}; '
                              f'affiliate tags: {"kept" if policy.keep_affiliate else "removed"}; revision {policy.revision}. '
@@ -777,7 +779,7 @@ def create_client(guild, channel, automatic=False, *, settings_path=':memory:',
         if policy is None:
             await private_notice(interaction, 'No readable policy: processing is disabled.')
             return
-        await private_notice(interaction, f'Mode: {policy.mode}. Approved channels: '
+        await private_notice(interaction, f'Mode: {MODE_LABELS.get(policy.mode, policy.mode)}. Approved channels: '
                              f'{", ".join(f"<#{c}>" for c in policy.channels) or "none"}. '
                              f'Private previews: {policy.private_preview}. '
                              f'Affiliate tags: {"kept" if policy.keep_affiliate else "removed"}. Revision: {policy.revision}. '

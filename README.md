@@ -29,19 +29,21 @@ maintainer has used both modes live in a test server. See [Release status](#rele
 
 ## Three ways to use it
 
-1. **Add the hosted bot to your server** (easiest). It's one bot; pick the invite for the mode you want:
-   - [**Invite for Slash**](https://discord.com/oauth2/authorize?client_id=1575463706525958154&scope=bot+applications.commands&permissions=3072):
-     members run `/cleanlink`. Permissions: View Channel, Send Messages.
+1. **Add the hosted bot to your server** (easiest). There is only one bot. The two links below both add
+   that same bot; they differ only in which permissions Discord asks you to give it:
+   - [**Invite for Manual**](https://discord.com/oauth2/authorize?client_id=1575463706525958154&scope=bot+applications.commands&permissions=3072):
+     members clean a link themselves by typing `/cleanlink` and pasting it. Permissions: View Channel, Send Messages.
    - [**Invite for Automatic**](https://discord.com/oauth2/authorize?client_id=1575463706525958154&scope=bot+applications.commands&permissions=93184):
-     the bot swaps tracking links as they're posted. Adds Manage Messages, Embed Links and Read Message History.
+     the bot cleans tracking links by itself as they're posted. Adds Manage Messages (to replace the post),
+     Embed Links and Read Message History. Manual works here too.
 
    After inviting, a member with Manage Server turns it on for one channel:
-   `/linkpolicy mode:slash channel:#links` (or `mode:automatic`). Until then the bot does nothing.
+   `/linkpolicy mode:Manual channel:#links` (or `mode:Automatic`). Until then the bot does nothing.
 
    **Good to know:** the hosted bot offers Automatic, so Discord sends it new messages from every channel
-   it can see in your server, even if you only use Slash. It drops them without looking unless the
+   it can see in your server, even if you only use Manual. It drops them without looking unless the
    channel is set to Automatic, and it never saves message text. To limit that, let it see only your
-   links channel, or run your own Slash-only copy, which Discord sends no messages at all.
+   links channel, or run your own Manual-only copy, which Discord sends no messages at all.
    [What the bot sees, and where it goes](WHAT-THE-BOT-SEES.md) explains all of it in plain words.
    The hosted bot runs on the maintainer's own PC, so it is offline when that PC is.
 2. **Run your own copy** if you'd rather not trust anyone else's: [SELF-HOST.md](SELF-HOST.md). On Windows
@@ -49,9 +51,9 @@ maintainer has used both modes live in a test server. See [Release status](#rele
 3. **Help build it:** [CONTRIBUTING.md](CONTRIBUTING.md). One shared project is better than many
    separate copies drifting apart, so fixes and new site rules are very welcome.
 
-### Slash or Automatic?
+### Manual or Automatic?
 
-| | Slash | Automatic |
+| | Manual | Automatic |
 |---|---|---|
 | You do | `/cleanlink url:<link>` | Post a link in the chosen channel |
 | The bot looks at | Only the link you hand it | New messages in the Automatic channel |
@@ -157,11 +159,11 @@ fields after `#`, the one-destination suggestion and the inspection limit.
 | `/linkinfo` | members | Explains what the bot sees and keeps |
 | `/linksource` | members | Links this instance's source code and privacy notice (hosted instances) |
 | `/linkstatus` | members | Shows the server's current mode and channel |
-| `/linkpolicy` | Manage Server | Sets Off, Slash (members use `/cleanlink`) or Automatic (the bot replaces posts that hold tracking links with a clean copy) for one channel, server-wide private results, and whether affiliate tags are kept (`keep_affiliate`, off by default). Automatic works only if the operator started the bot with always-on allowed |
+| `/linkpolicy` | Manage Server | Sets Off, Manual (members use `/cleanlink`) or Automatic (the bot replaces posts that hold tracking links with a clean copy) for one channel, server-wide private results, and whether affiliate tags are kept (`keep_affiliate`, off by default). Automatic works only if the operator started the bot with always-on allowed |
 
 ## Privacy in one paragraph
 
-In Slash mode, the default, the bot reads no chat messages: it sees
+In Manual mode, the default, the bot reads no chat messages: it sees
 only what a member submits with `/cleanlink`. The original link is a command option, so Discord
 doesn't preview it, and the bot's own post has previews and mentions switched off. Server settings
 are the only thing written to disk; submitted links live in memory for at most 15 minutes and are

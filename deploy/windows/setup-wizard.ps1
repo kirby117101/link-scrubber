@@ -120,9 +120,9 @@ $AppId = Ask-Id 'Paste the Application ID'
 
 Write-Host ''
 Say 'How should your bot work?'
-Say '  1  Slash only (recommended). People type /cleanlink and a link. The bot CANNOT read chat messages:'
+Say '  1  Manual only (recommended). People type /cleanlink and a link. The bot CANNOT read chat messages:'
 Say '     Discord never sends it any.'
-Say '  2  Slash + Automatic. Also lets a server manager pick one channel where the bot reads new messages and'
+Say '  2  Manual + Automatic. Also lets a server manager pick one channel where the bot reads new messages and'
 Say '     swaps links that have tracking for clean copies. Needs one more switch in the Developer Portal.'
 do { $mode = (Read-Host 'Type 1 or 2').Trim() } until ($mode -in '1', '2')
 $automatic = $mode -eq '2'
@@ -180,6 +180,6 @@ Write-Host ''
 Say 'Done! Try it in Discord:' Green
 Say '  /cleanlink in the channel you picked, with any link that has ?utm_source=... on the end.'
 Say '  /linkpolicy (server managers) moves it to another channel, makes results private, or turns it off.'
-if ($automatic) { Say '  /linkpolicy mode:automatic channel:#your-channel turns on Automatic in one channel.' }
+if ($automatic) { Say '  /linkpolicy mode:Automatic channel:#your-channel turns on Automatic in one channel.' }
 Say "To stop, start or check the bot later, open PowerShell in $Windows and run .\manage.ps1 status (or stop/start)."
 Say 'If something looks wrong, read SELF-HOST.md or open an issue on GitHub.'

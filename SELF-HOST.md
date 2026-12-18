@@ -21,9 +21,9 @@ This page has two parts:
   `/cleanlink` in your server.
 - It only works **while your computer is on**. If your PC sleeps, the bot goes quiet until it wakes up.
 
-## Slash or Automatic? Pick one
+## Manual or Automatic? Pick one
 
-| | **Slash** (recommended) | **Automatic** |
+| | **Manual** (recommended) | **Automatic** |
 |---|---|---|
 | How you use it | Type `/cleanlink` and paste a link | Just post a link in one chosen channel |
 | What the bot can see | Only links you hand it with `/cleanlink` | Every new message in channels it can see |
@@ -31,7 +31,7 @@ This page has two parts:
 | What it does | Posts the clean link (or shows it only to you) | Reposts your message with clean links and your name, then deletes your post |
 | Extra Discord settings | None | "Message Content Intent" switch, and the Manage Messages permission |
 
-If you aren't sure, pick **Slash**. You can switch later.
+If you aren't sure, pick **Manual**. You can switch later.
 
 ---
 
@@ -46,7 +46,7 @@ If you aren't sure, pick **Slash**. You can switch later.
 3. **Answer the questions.** The setup:
    - installs Python 3.14 and Git if they're missing (it asks first);
    - opens Discord's Developer Portal and tells you exactly what to click to make your bot;
-   - asks **Slash or Automatic**;
+   - asks **Manual or Automatic**;
    - opens the invite link so you can add the bot to your server;
    - asks for your server ID and a channel ID (it explains how to copy them);
    - asks whether to turn on **automatic updates** (the default is **no**; see [Updates](#updates));
@@ -81,11 +81,11 @@ application in the Discord Developer Portal.
 2. On **General Information**, copy the **Application ID**. It goes into the invite link.
 3. On **Bot**:
    - Turn **Public Bot** off if only you should be able to invite it.
-   - For **Automatic only**: turn on **Message Content Intent** and save. Slash needs no intents.
+   - For **Automatic only**: turn on **Message Content Intent** and save. Manual needs no intents.
    - Click **Reset Token** and copy the token. You'll paste it in step 4. Never put it in a file you
      share, a screenshot or a chat.
 4. Invite the bot. Replace `APP_ID` with your Application ID and open the link:
-   - Slash: `https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot+applications.commands&permissions=3072`
+   - Manual: `https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot+applications.commands&permissions=3072`
      (View Channel, Send Messages)
    - Automatic: `https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot+applications.commands&permissions=93184`
      (adds Manage Messages, Embed Links, Read Message History)
@@ -146,10 +146,10 @@ Check it: `.\manage.ps1 status` on Windows, or `journalctl -u link-scrubber` on 
 
 ### 5. Choose how it behaves in your server
 
-The channel you installed with is set to Slash. A member with **Manage Server** can change it:
+The channel you installed with is set to Manual. A member with **Manage Server** can change it:
 
-- `/linkpolicy mode:slash channel:#links` uses another channel.
-- `/linkpolicy mode:automatic channel:#links` turns on Automatic there (only if you installed with it).
+- `/linkpolicy mode:Manual channel:#links` uses another channel.
+- `/linkpolicy mode:Automatic channel:#links` turns on Automatic there (only if you installed with it).
 - `/linkpolicy mode:off` stops the bot from acting.
 - `private_preview:true` shows every result only to the person who asked.
 - `keep_affiliate:true` keeps affiliate tags.
@@ -166,8 +166,8 @@ Running Automatic for servers you don't control means your computer receives the
 grants message access per bot, not per server, so an open bot with Automatic allowed receives new
 messages from every channel it can see in every server, and drops those outside Automatic channels.
 Say so plainly to the people you host for ([WHAT-THE-BOT-SEES.md](WHAT-THE-BOT-SEES.md) is written for
-that). If you want Slash servers to get Discord's own guarantee instead, run two bots (two Discord
-applications, two installs with different `-DataDir` and `-TaskName`): an open Slash-only one, and an
+that). If you want Manual servers to get Discord's own guarantee instead, run two bots (two Discord
+applications, two installs with different `-DataDir` and `-TaskName`): an open Manual-only one, and an
 Automatic one only where people asked for it.
 
 ### Updates
@@ -195,7 +195,7 @@ every test and the privacy fixture pack and writes a report to `evidence/`.
 |---|---|
 | `/cleanlink` doesn't appear | Re-invite with the link above. It needs the `applications.commands` scope. Then restart the bot |
 | "This server is not enabled" | Add the server with `-EnableGuild` / `--enable-guild`, or use `-OpenServers` |
-| "Link cleaning is off or this channel is not approved" | A manager runs `/linkpolicy mode:slash channel:#this-channel` |
+| "Link cleaning is off or this channel is not approved" | A manager runs `/linkpolicy mode:Manual channel:#this-channel` |
 | Automatic replies instead of reposting | Check `runner.log` (Windows) or `journalctl`: the "Automatic:" line says why |
 | "Discord rejected the bot token" | Reset the token in the Developer Portal and run `set-token` again |
 
